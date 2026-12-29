@@ -154,7 +154,7 @@ jobs:
             docker compose --env-file .env.deploy -f compose.production.yaml logs --no-color --tail=100 app-staging
             exit 1
           fi
-          docker compose --env-file .env.deploy -f compose.production.yaml exec -T app-staging node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+          docker compose --env-file .env.deploy -f compose.production.yaml exec -T app-staging node -e "fetch('http://127.0.0.1:3000/').then(r=>{const h=r.headers;process.exit(r.ok&&h.get('strict-transport-security')==='max-age=31536000'&&h.get('x-content-type-options')==='nosniff'&&h.get('content-security-policy')?.includes('nonce-')?0:1)}).catch(()=>process.exit(1))"
       - name: Verify migration and admin without demo data
         run: |
           admin_count="$(docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce -tAc "SELECT count(*) FROM \"user\" WHERE role = 'admin';")"
