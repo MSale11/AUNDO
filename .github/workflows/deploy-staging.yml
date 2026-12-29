@@ -1,0 +1,52 @@
+name: Deploy staging
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sales-fce-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    env:
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+      SSH_KEY_PATH: ${{ runner.temp }}/sales-fce-deploy-key
+      KNOWN_HOSTS_PATH: ${{ runner.temp }}/sales-fce-known-hosts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Check deployment configuration
+        run: |
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY DEPLOY_HOST_KEY; do
+            if [[ -z "${!name}" ]]; then
+              printf 'Missing deployment configuration: %s\n' "$name" >&2
+              exit 1
+            fi
+          done
+      - name: Configure authenticated SSH
+        run: |
+          install -m 700 -d "$(dirname "$SSH_KEY_PATH")"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$SSH_KEY_PATH"
+          chmod 600 "$SSH_KEY_PATH"
+          printf '%s\n' "$DEPLOY_HOST_KEY" > "$KNOWN_HOSTS_PATH"
+          chmod 644 "$KNOWN_HOSTS_PATH"
+      - name: Deploy the verified commit to staging
+        run: ./scripts/deploy-remote.sh staging "$RELEASE_SHA"
