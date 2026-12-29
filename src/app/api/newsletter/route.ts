@@ -3,11 +3,18 @@ import {
   subscribeToNewsletter,
 } from "@/newsletter/service";
 import { NewsletterValidationError } from "@/newsletter/token";
+import {
+  enforceRateLimit,
+  newsletterRateLimiter,
+} from "@/security/request-rate-limit";
 
 const successMessage =
   "Wenn die Adresse registriert werden kann, erhältst du in Kürze eine E-Mail mit einem Bestätigungslink.";
 
 export async function POST(request: Request) {
+  const rateLimitResponse = enforceRateLimit(request, newsletterRateLimiter);
+  if (rateLimitResponse) return rateLimitResponse;
+
   let body: unknown;
 
   try {

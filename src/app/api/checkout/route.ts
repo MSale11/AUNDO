@@ -4,8 +4,15 @@ import {
   parseCheckoutInput,
 } from "@/checkout/validation";
 import { PaymentProcessingError } from "@/payments/types";
+import {
+  checkoutRateLimiter,
+  enforceRateLimit,
+} from "@/security/request-rate-limit";
 
 export async function POST(request: Request) {
+  const rateLimitResponse = enforceRateLimit(request, checkoutRateLimiter);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body: unknown = await request.json().catch(() => {
       throw new CheckoutValidationError(
