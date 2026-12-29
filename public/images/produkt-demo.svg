@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">Platzhalter für ein Demo-Produkt</title>
+  <rect width="800" height="500" fill="#e7e2d8"/>
+  <rect x="210" y="100" width="380" height="250" rx="32" fill="#f8f5ef" stroke="#8b9b84" stroke-width="12"/>
+  <path d="M300 250c70-110 130-110 200 0-70 110-130 110-200 0z" fill="#8b9b84"/>
+  <text x="400" y="420" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#4c5d47">Regional · Demo-Produkt</text>
+</svg>

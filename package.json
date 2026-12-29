@@ -7,6 +7,7 @@
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
     "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:seed": "node prisma/seed.mjs",
     "prebuild": "npm run prisma:generate",
     "build": "next build",
     "pretypecheck": "npm run prisma:generate && next typegen",

@@ -1,0 +1,59 @@
+# Shop-Front und Warenkorb
+
+## Routen
+
+| Route | Inhalt |
+| --- | --- |
+| `/` | Claim, Händler-Entdecken, Gründungspartner-Badges und ausgewählte Produkte |
+| `/produkte` | Vollständiges aktives Sortiment mit Händlerfilter über `?haendler=<slug>` |
+| `/haendler/[slug]` | Händlerstory, Foto, Badge und Sortiment |
+| `/warenkorb` | Artikel mehrerer Händler, Mengen, Gebühren, MBW und Lieferfenster |
+
+Die Katalogrouten sind mit `force-dynamic` als serverseitig zur Laufzeit gerenderte Seiten konfiguriert. Ein Production-Build benötigt dadurch keine Datenbankverbindung.
+
+## Demo-Daten
+
+`prisma/seed.mjs` legt drei deutlich als Demo gekennzeichnete Händler, drei Kategorien, sieben Produkte und die Standardkonfiguration an. Der Seed verwendet Upserts und ist idempotent. Kontaktdaten verwenden die reservierte Domain `.invalid`; Bilder sind lokale SVG-Platzhalter unter `public/images`.
+
+```bash
+npm run prisma:seed
+```
+
+Der Seed ist ausschließlich für lokale Entwicklung, Tests und CI vorgesehen. Vor einem produktiven Betrieb muss er durch einen freigegebenen Pflegeprozess für echte Händlerdaten ersetzt werden.
+
+## Warenkorb und Gebühren
+
+Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `localStorage` gespeichert. Gespeicherte Daten werden beim Lesen validiert. Es existiert noch keine serverseitige Bestellung. Die Client-Preise dienen nur der Anzeige; der Checkout in Phase 3 muss Artikel, aktive Produkte und sämtliche Preise serverseitig erneut prüfen.
+
+`src/commerce/cart.ts` berechnet reine, testbare Summen:
+
+- Warenwert ist die Summe aus Einzelpreis × Menge über alle Händler.
+- Der Mindestbestellwert beträgt standardmäßig 3.000 Cent.
+- Bei einem nicht leeren Warenkorb unter 8.000 Cent werden 499 Cent Liefergebühr berechnet.
+- Ab 8.000 Cent Warenwert ist die Lieferung portofrei.
+- Ein leerer Warenkorb verursacht keine Liefergebühr.
+- Auch bei Artikeln mehrerer Händler wird nur eine gebündelte Liefergebühr berechnet.
+
+Der Checkout ist bewusst deaktiviert und als Teil von Phase 3 gekennzeichnet.
+
+## Cutoff und Lieferfenster
+
+`src/commerce/delivery.ts` bestimmt aus einem beliebigen UTC-Zeitpunkt das nächste Lieferfenster:
+
+- Liefertage sind Dienstag und Freitag.
+- Der Cutoff liegt zwei Kalendertage davor, also Sonntag für Dienstag und Mittwoch für Freitag.
+- Standard-Cutoff ist 23:59 Uhr, das Lieferfenster 12–20 Uhr.
+- Bestellungen genau zum Cutoff werden noch berücksichtigt; danach gilt die nächste Tour.
+- Die Umrechnung verwendet `Intl.DateTimeFormat` mit `Europe/Berlin` und niemals einen festen UTC-Offset.
+
+Unit-Tests decken Winterzeit, Sommerzeit, beide Zeitumstellungen, exakte Cutoffs und den unmittelbar folgenden Zeitpunkt ab. Start- und Endstunde sowie die Cutoff-Uhrzeit sind über `DELIVERY_START_HOUR`, `DELIVERY_END_HOUR` und `DELIVERY_CUTOFF_TIME` konfigurierbar.
+
+## Tests
+
+```bash
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+Für E2E wird eine migrierte und geseedete PostgreSQL-Datenbank benötigt. Playwright startet Next.js auf `127.0.0.1:3000`. CI führt Migration, Schema-Diff, Seed und die E2E-Tests für Startseite, Händlerdetail, Filter, Warenkorb über mehrere Händler, Mengenänderung, Persistenz und leeren Warenkorb aus.
