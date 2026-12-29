@@ -1,4 +1,5 @@
 import { OrderStatus } from "@prisma/client";
+import { createCsv, csvMoney } from "./csv";
 
 export const pickingOrderStatuses: OrderStatus[] = [OrderStatus.PAID, OrderStatus.ACCEPTED];
 
@@ -74,20 +75,6 @@ export function createPickingList(
   };
 }
 
-function csvCell(value: string | number): string {
-  let text = String(value);
-
-  if (/^\s*[=+\-@]/.test(text)) {
-    text = `'${text}`;
-  }
-
-  return `"${text.replaceAll('"', '""')}"`;
-}
-
-function csvMoney(cents: number): string {
-  return (cents / 100).toFixed(2).replace(".", ",");
-}
-
 export function pickingListCsv(list: PickingList): string {
   const tourDate = list.tourDate.toISOString().slice(0, 10);
   const rows = [
@@ -107,5 +94,5 @@ export function pickingListCsv(list: PickingList): string {
     ),
   ];
 
-  return `\uFEFF${rows.map((row) => row.map(csvCell).join(";")).join("\r\n")}\r\n`;
+  return createCsv(rows);
 }
