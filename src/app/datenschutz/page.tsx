@@ -46,7 +46,7 @@ export default function DatenschutzPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
       <LegalReviewNotice />
-      <header><h1 className="text-4xl font-bold">Datenschutzerklärung</h1><p className="mt-2 text-stone-600">Stand: [DATUM ERGÄNZEN] [PRÜFEN DURCH ANWALT]</p></header>
+      <header><h1 className="hyphens-auto break-words text-4xl font-bold">Datenschutzerklärung</h1><p className="mt-2 text-stone-600">Stand: [DATUM ERGÄNZEN] [PRÜFEN DURCH ANWALT]</p></header>
       {sections.map((section) => (
         <section key={section.title} className="rounded-2xl border border-stone-200 bg-white p-6">
           <h2 className="text-xl font-semibold">{section.title}</h2>
