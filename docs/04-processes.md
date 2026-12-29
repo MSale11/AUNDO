@@ -30,7 +30,7 @@ npm test
 
 Gegen eine verfügbare lokale PostgreSQL-Datenbank wird zusätzlich `npm run prisma:migrate:deploy` ausgeführt.
 
-Geschäftslogik erhält Unit-Tests. Shop und Warenkorb haben Playwright-E2E-Tests; der vollständige Bestellfluss folgt in Phase 3. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Migration, Schema-Diff und Demo-Seed gegen ephemeres PostgreSQL sowie Lint, Typecheck, Build, Unit- und E2E-Tests aus.
+Geschäftslogik erhält Unit-Tests. Shop, Warenkorb und Kaufprozess haben Playwright-E2E-Tests. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Migration, Schema-Diff und Demo-Seed gegen ephemeres PostgreSQL sowie Lint, Typecheck, Build, Unit- und E2E-Tests mit Payment- und Mail-Mocks aus. Echte Mollie- und SMTP-Abnahme ist ein separater manueller Schritt nach `docs/06-checkout-payments.md`.
 
 ## Secrets
 

@@ -183,15 +183,22 @@ export function CartView({
           ) : null}
           {totals.isFreeDelivery ? <p className="mt-2">Portofrei erreicht.</p> : null}
         </div>
-        <button
-          type="button"
-          disabled
-          className="mt-5 min-h-11 w-full cursor-not-allowed rounded-full bg-stone-300 px-4 py-2 font-semibold text-stone-600"
-        >
-          {totals.isMinimumMet
-            ? "Checkout folgt in Phase 3"
-            : "Mindestbestellwert noch nicht erreicht"}
-        </button>
+        {totals.isMinimumMet ? (
+          <Link
+            href="/kasse"
+            className="mt-5 flex min-h-11 w-full items-center justify-center rounded-full bg-green-800 px-4 py-2 font-semibold text-white hover:bg-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
+          >
+            Zur Kasse
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="mt-5 min-h-11 w-full cursor-not-allowed rounded-full bg-stone-300 px-4 py-2 font-semibold text-stone-600"
+          >
+            Mindestbestellwert noch nicht erreicht
+          </button>
+        )}
       </aside>
     </div>
   );

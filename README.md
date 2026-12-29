@@ -6,13 +6,14 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 und Phase 2 sind umgesetzt: Projektgrundlage, Datenmodell mit initialer Migration, Demo-Katalog, responsive Shop-Seiten, Händlerfilter, Warenkorb über mehrere Händler sowie getestete Gebühren- und Cutoff-Logik. Checkout, Zahlungen, Admin, Recht und Datenschutz, Deployment und Launch-Testwoche sind noch offen.
+Phase 1 bis Phase 3 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks und E-Mail-Outbox. Admin, Recht und Datenschutz, Deployment, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
 
 ## Stack
 
 - Next.js 15 mit App Router und React 19
 - TypeScript und Tailwind CSS
 - Prisma 6 mit PostgreSQL 16
+- `mollie-api-typescript` und Nodemailer mit austauschbaren Test-Providern
 - Vitest und Playwright
 - Docker Compose für die lokale Entwicklung
 - GitHub Actions für Audit, Migration, Lint, Typecheck, Build, Unit- und E2E-Tests
@@ -75,4 +76,5 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Entscheidungen](docs/03-decisions.md)
 - [Arbeitsprozesse](docs/04-processes.md)
 - [Shop-Front und Warenkorb](docs/05-shop-front.md)
+- [Checkout, Zahlungen und Bestellbestätigung](docs/06-checkout-payments.md)
 - [Backlog](docs/backlog.md)

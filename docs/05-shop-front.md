@@ -23,7 +23,7 @@ Der Seed ist ausschließlich für lokale Entwicklung, Tests und CI vorgesehen. V
 
 ## Warenkorb und Gebühren
 
-Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `localStorage` gespeichert. Gespeicherte Daten werden beim Lesen validiert. Es existiert noch keine serverseitige Bestellung. Die Client-Preise dienen nur der Anzeige; der Checkout in Phase 3 muss Artikel, aktive Produkte und sämtliche Preise serverseitig erneut prüfen.
+Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `localStorage` gespeichert. Gespeicherte Daten werden beim Lesen validiert. Die Client-Preise dienen nur der Anzeige; der Checkout in Phase 3 prüft Artikel, aktive Produkte und sämtliche Preise serverseitig erneut. Erst eine bestätigte Retourseite nach `PAID` oder `ACCEPTED` leert den Browser-Warenkorb.
 
 `src/commerce/cart.ts` berechnet reine, testbare Summen:
 
@@ -34,7 +34,7 @@ Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `local
 - Ein leerer Warenkorb verursacht keine Liefergebühr.
 - Auch bei Artikeln mehrerer Händler wird nur eine gebündelte Liefergebühr berechnet.
 
-Der Checkout ist bewusst deaktiviert und als Teil von Phase 3 gekennzeichnet.
+Der Checkout ist unter `/kasse` mit den in `docs/06-checkout-payments.md` dokumentierten Providern und Sicherheitsregeln verfügbar.
 
 ## Cutoff und Lieferfenster
 

@@ -83,3 +83,9 @@ Das Schema liegt in `prisma/schema.prisma`. Die initiale Migration liegt in `pri
 Auf einer leeren lokalen Datenbank werden die versionierten Migrationen mit `npm run prisma:migrate:deploy` angewendet. Weitere Schemaänderungen werden erst nach Freigabe mit `npx prisma migrate dev` erzeugt und versioniert. CI prüft bei jedem Push die Migration und einen anschließenden Schema-Diff gegen ephemeres PostgreSQL.
 
 Der Demo-Seed wird mit `npm run prisma:seed` ausgeführt und verwendet ausschließlich Upserts. Er ist nicht für Produktivdaten vorgesehen.
+
+## Zahlung und E-Mail
+
+Die mitgelieferte `.env.example` verwendet `PAYMENT_PROVIDER=mock` und `MAIL_TRANSPORT=mock`, sodass der vollständige Kaufprozess lokal und in CI ohne echte Zugangsdaten testebar ist. `APP_URL` zeigt dabei auf `http://127.0.0.1:3000`.
+
+Für echte Zahlungen und SMTP sind `PAYMENT_PROVIDER=mollie`, `MAIL_TRANSPORT=smtp`, `ALLOW_MOCK_SERVICES=false` sowie die in `.env.example` bezeichneten Zugangsdaten zu setzen. Voraussetzungen, Webhook-Anforderungen und die externe Abnahme stehen in [Checkout, Zahlungen und Bestellbestätigung](06-checkout-payments.md). Secrets werden niemals committed oder im Chat geteilt.
