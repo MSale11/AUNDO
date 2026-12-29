@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Klickbarer Designprototyp für Sale’s FCE – regionale Produkte aus Freyung-Grafenau.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Sale’s FCE – Klickprototyp</title>
+  <style>
+    :root{--green-950:#143329;--green-900:#1d4938;--green-800:#286248;--green-700:#387a58;--green-100:#e4efe5;--green-50:#f0f5ed;--cream:#f7f6f0;--paper:#fff;--ink:#20302a;--muted:#56635c;--line:#dfe5dc;--amber:#e8a54b;--amber-soft:#fff3df;--shadow:0 16px 45px rgba(20,51,41,.08);--radius:24px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    button,input{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+    img,svg{display:block;max-width:100%}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{color:var(--green-950);line-height:1.15;overflow-wrap:anywhere}
+    h1{margin-bottom:20px;font-size:clamp(2.35rem,5vw,4.6rem);letter-spacing:-.045em}
+    h2{margin-bottom:12px;font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.025em}
+    h3{margin-bottom:8px;font-size:1.15rem}
+    p{margin-bottom:16px}
+    [hidden]{display:none!important}
+    .container{width:min(1180px,calc(100% - 32px));margin-inline:auto}
+    .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--paper);color:var(--green-950);transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0)}
+    .demo-bar{background:var(--green-950);color:#e8f0e9;font-size:.82rem}
+    .demo-bar-inner{min-height:38px;display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding-block:7px;text-align:center}
+    .demo-bar p{margin:0}
+    .demo-reset{min-height:44px;padding:6px 0;border:0;border-bottom:1px solid currentColor;background:transparent;color:#fff;cursor:pointer}
+    .site-header{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(223,229,220,.9);background:rgba(247,246,240,.94);backdrop-filter:blur(14px)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding-block:12px}
+    .brand{display:inline-flex;align-items:center;gap:11px;color:var(--green-950);text-decoration:none}
+    .brand-mark{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:14px;background:var(--green-900);color:#fff}
+    .brand-mark svg{width:27px;height:27px}
+    .brand-name{display:block;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+    .brand small{display:block;margin-top:3px;color:var(--muted);font-size:.7rem;line-height:1.2}
+    .main-nav{display:flex;align-items:center;justify-content:flex-end;gap:3px;flex-wrap:wrap}
+    .nav-link{min-height:44px;display:inline-flex;align-items:center;padding:9px 12px;border-radius:999px;color:#405149;font-size:.9rem;font-weight:650;text-decoration:none}
+    .nav-link:hover,.nav-link.active{background:var(--green-100);color:var(--green-950)}
+    .cart-link{gap:8px;margin-left:5px;background:var(--green-900);color:#fff}
+    .cart-link:hover,.cart-link.active{background:var(--green-800);color:#fff}
+    .cart-count{min-width:24px;height:24px;display:inline-grid;place-items:center;padding-inline:6px;border-radius:999px;background:#fff;color:var(--green-900);font-size:.75rem;font-weight:800}
+    .view{display:none;min-height:65vh;padding-block:34px 70px}
+    .view.active{display:block;animation:appear 220ms ease-out}
+    @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:44px;padding-block:30px 42px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--green-800);font-size:.77rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:24px;height:2px;background:var(--amber)}
+    .hero h1 .highlight{display:block;color:var(--green-700)}
+    .hero-copy{max-width:590px;color:var(--muted);font-size:1.08rem}
+    .hero-actions,.button-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border:1px solid transparent;border-radius:999px;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+    .button-primary{background:var(--green-900);color:#fff}
+    .button-primary:hover{background:var(--green-800)}
+    .button-secondary{border-color:#bfcac0;background:transparent;color:var(--green-950)}
+    .button-secondary:hover{background:var(--green-50)}
+    .button-small{min-height:42px;padding:9px 15px;font-size:.86rem}
+    .button:disabled,.button[aria-disabled=true]{border-color:#d5dad3;background:#d5dad3;color:#68736c;cursor:not-allowed}
+    .text-button{min-height:44px;padding:5px 0;border:0;border-bottom:1px solid currentColor;background:transparent;color:var(--green-800);font-weight:700;cursor:pointer}
+    .hero-visual{position:relative;min-width:0}
+    .hero-visual>svg{width:100%;border-radius:32px;box-shadow:var(--shadow)}
+    .floating-card{position:absolute;right:18px;bottom:18px;left:18px;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(255,255,255,.93);box-shadow:0 12px 30px rgba(20,51,41,.14);backdrop-filter:blur(10px)}
+    .floating-icon{width:42px;height:42px;flex:0 0 auto;display:grid;place-items:center;border-radius:13px;background:var(--green-100);color:var(--green-900);font-size:1.25rem}
+    .floating-card strong,.floating-card small{display:block}
+    .floating-card small{color:var(--muted)}
+    .trust-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+    .trust-item{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);color:var(--green-950);font-size:.88rem;font-weight:700;text-align:center}
+    .section{padding-block:42px}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+    .section-heading p{max-width:620px;margin-bottom:0;color:var(--muted)}
+    .section-heading .button{flex:0 0 auto}
+    .merchant-grid,.product-grid,.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .product-grid:has(.product-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+    .product-grid:has(.product-card:only-child){grid-template-columns:minmax(0,1fr);max-width:calc((100% - 40px)/3)}
+    .card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:0 8px 25px rgba(20,51,41,.045)}
+    .merchant-card{display:flex;flex-direction:column}
+    .merchant-photo{height:178px;overflow:hidden;background:#e8eddf}
+    .merchant-photo svg{width:100%;height:100%}
+    .merchant-content,.product-content{flex:1;padding:20px}
+    .merchant-content{display:flex;flex-direction:column;align-items:flex-start}
+    .merchant-content p{color:var(--muted);font-size:.9rem}
+    .merchant-content .text-button{margin-top:auto}
+    .badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:12px;padding:5px 9px;border-radius:999px;background:var(--amber-soft);color:#79501c;font-size:.7rem;font-weight:800;letter-spacing:.02em}
+    .badge-green{background:var(--green-100);color:var(--green-800)}
+    .steps-grid{counter-reset:steps}
+    .step{position:relative;padding:26px;border-top:3px solid var(--green-700);background:rgba(255,255,255,.55)}
+    .step-number{display:block;margin-bottom:18px;color:var(--green-700);font-size:.8rem;font-weight:800;letter-spacing:.1em}
+    .step p{margin-bottom:0;color:var(--muted)}
+    .delivery-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;margin-top:34px;padding:32px;border-radius:28px;background:var(--green-950);color:#dce9df}
+    .delivery-band h2,.delivery-band h3{color:#fff}
+    .delivery-band p{margin-bottom:0}
+    .delivery-time{padding:18px 22px;border:1px solid rgba(255,255,255,.2);border-radius:18px;color:#fff;text-align:center}
+    .delivery-time strong,.delivery-time small{display:block}
+    .delivery-time strong{font-size:1.2rem}
+    .page-header{max-width:760px;margin-bottom:28px}
+    .page-header h1{margin-bottom:12px;font-size:clamp(2.1rem,4vw,3.5rem)}
+    .page-header p{color:var(--muted);font-size:1.02rem}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+    .filter-button{min-height:44px;padding:9px 15px;border:1px solid #cbd4c9;border-radius:999px;background:var(--paper);color:#405149;font-size:.86rem;font-weight:700;cursor:pointer}
+    .filter-button:hover,.filter-button.active{border-color:var(--green-900);background:var(--green-900);color:#fff}
+    .product-card{display:flex;flex-direction:column}
+    .product-image{height:190px;overflow:hidden;background:#edf0e5}
+    .product-image svg,.cart-thumb svg{width:100%;height:100%}
+    .product-content{display:flex;flex-direction:column}
+    .product-category{margin-bottom:7px;color:var(--green-700);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .product-merchant{display:inline-block;margin-bottom:12px;color:var(--muted);font-size:.8rem;text-underline-offset:3px}
+    .product-description{color:var(--muted);font-size:.88rem}
+    .product-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+    .price{color:var(--green-950);font-size:1.18rem;font-weight:800}
+    .price small{display:block;color:var(--muted);font-size:.7rem;font-weight:500}
+    .merchant-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;margin-bottom:32px;border:1px solid var(--line);border-radius:28px;background:var(--paper)}
+    .merchant-hero-image{min-height:320px;background:#e7ecdf}
+    .merchant-hero-image svg{width:100%;height:100%}
+    .merchant-hero-copy{align-self:center;padding:34px}
+    .merchant-hero-copy p{color:var(--muted)}
+    .merchant-facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .cart-layout,.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:start;gap:24px}
+    .cart-list{display:grid;gap:14px}
+    .cart-item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:15px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+    .cart-thumb{width:76px;height:76px;overflow:hidden;border-radius:14px;background:#edf0e5}
+    .cart-item-info h3{margin-bottom:4px;font-size:1rem}
+    .cart-item-info a{color:var(--muted);font-size:.78rem;text-underline-offset:3px}
+    .cart-item-info p{margin:7px 0 0;color:var(--muted);font-size:.8rem}
+    .cart-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .quantity-control{display:inline-flex;align-items:center;overflow:hidden;border:1px solid #cbd4c9;border-radius:999px;background:#fff}
+    .quantity-control button{width:44px;height:44px;border:0;background:transparent;color:var(--green-900);font-size:1.2rem;cursor:pointer}
+    .quantity-control button:hover{background:var(--green-50)}
+    .quantity-value{min-width:28px;text-align:center;font-size:.88rem;font-weight:800}
+    .item-price{color:var(--green-950);font-size:.95rem}
+    .remove-button{min-height:44px;padding:6px 0;border:0;background:transparent;color:var(--muted);font-size:.8rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .summary-card{position:sticky;top:100px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
+    .summary-card h2{font-size:1.3rem}
+    .summary-row{display:flex;justify-content:space-between;gap:16px;padding-block:7px;color:var(--muted);font-size:.9rem}
+    .summary-row strong{color:var(--ink);text-align:right}
+    .summary-total{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);color:var(--green-950);font-size:1.12rem;font-weight:800}
+    .summary-total strong{color:var(--green-950);font-size:1.25rem}
+    .summary-card .button{width:100%;margin-top:18px}
+    .summary-note{margin:12px 0 0;color:var(--muted);font-size:.76rem;text-align:center}
+    .progress-block{margin-block:18px;padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .progress-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:var(--muted);font-size:.76rem}
+    .progress{height:8px;overflow:hidden;border-radius:999px;background:#e7ebe4}
+    .progress span{display:block;height:100%;border-radius:inherit;background:var(--green-700)}
+    .progress-copy{margin:9px 0 0;color:var(--muted);font-size:.8rem}
+    .notice{margin-block:14px;padding:13px 15px;border-radius:14px;background:var(--amber-soft);color:#71491c;font-size:.84rem}
+    .notice-success{background:var(--green-100);color:var(--green-900)}
+    .notice p{margin:0}
+    .delivery-card{margin-top:16px;padding:20px;border:1px solid #cfdfcf;border-radius:20px;background:var(--green-50)}
+    .delivery-card h3{display:flex;align-items:center;gap:8px;font-size:1rem}
+    .delivery-card p{margin-bottom:5px;color:var(--muted);font-size:.84rem}
+    .delivery-card strong{color:var(--green-950)}
+    .empty-state{padding:46px 24px;border:1px dashed #bdc9bc;border-radius:24px;background:rgba(255,255,255,.55);text-align:center}
+    .empty-icon{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:var(--green-100);color:var(--green-900);font-size:1.8rem}
+    .form-card{padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
+    .form-card+.form-card{margin-top:18px}
+    .form-card h2{font-size:1.25rem}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .field{min-width:0;display:flex;flex-direction:column;gap:6px;color:#3e4d45;font-size:.84rem;font-weight:700}
+    .field-full{grid-column:1/-1}
+    .field input{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1px solid #c8d1c6;border-radius:12px;background:#fff;color:var(--ink)}
+    .field input:focus{border-color:var(--green-700)}
+    .payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .payment-option{min-width:0;display:flex;align-items:flex-start;gap:11px;padding:16px;border:1px solid #c8d1c6;border-radius:16px;cursor:pointer}
+    .payment-option:has(input:checked){border-color:var(--green-700);background:var(--green-50)}
+    .payment-option input{width:19px;height:19px;flex:0 0 auto;margin-top:2px;accent-color:var(--green-800)}
+    .payment-option strong,.payment-option small{display:block}
+    .payment-option small{margin-top:4px;color:var(--muted);font-size:.75rem}
+    .check-field{display:flex;align-items:flex-start;gap:10px;margin-top:18px;color:var(--muted);font-size:.82rem}
+    .check-field input{width:19px;height:19px;flex:0 0 auto;margin-top:2px;accent-color:var(--green-800)}
+    .checkout-items{margin-bottom:14px}
+    .checkout-item{display:flex;justify-content:space-between;gap:14px;padding-block:7px;color:var(--muted);font-size:.82rem}
+    .checkout-item span:last-child{flex:0 0 auto;color:var(--ink)}
+    .confirmation{max-width:760px;margin-inline:auto;text-align:center}
+    .confirmation-icon{width:82px;height:82px;display:grid;place-items:center;margin:10px auto 24px;border-radius:50%;background:var(--green-100);color:var(--green-800);font-size:2.4rem;font-weight:800}
+    .confirmation-card{margin-top:26px;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--paper);text-align:left}
+    .confirmation .button-row{justify-content:center}
+    .legal-content{max-width:780px;margin-inline:auto}
+    .legal-content .notice{margin-bottom:24px}
+    .legal-section{margin-bottom:16px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+    .legal-section h2{font-size:1.2rem}
+    .legal-section p:last-child{margin-bottom:0;color:var(--muted)}
+    .newsletter-card{max-width:650px;padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--paper)}
+    .newsletter-form{display:flex;align-items:end;gap:12px;margin-top:22px}
+    .newsletter-form .field{flex:1}
+    .site-footer{padding-block:36px;background:var(--green-950);color:#c7d6cb}
+    .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-wrap:wrap}
+    .footer-brand{max-width:440px}
+    .footer-brand strong{display:block;margin-bottom:8px;color:#fff;font-size:1.15rem}
+    .footer-brand p{margin-bottom:0;font-size:.84rem}
+    .footer-links{display:flex;gap:10px 20px;flex-wrap:wrap}
+    .footer-links a{min-height:44px;display:inline-flex;align-items:center;color:#fff;font-size:.84rem;text-underline-offset:4px}
+    .toast{position:fixed;bottom:24px;left:50%;z-index:70;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:var(--green-950);box-shadow:var(--shadow);color:#fff;font-size:.86rem;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,18px);transition:opacity 180ms ease,transform 180ms ease}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .consent{position:fixed;right:20px;bottom:20px;z-index:60;width:min(430px,calc(100% - 32px));padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 20px 60px rgba(20,51,41,.22)}
+    .consent h2{font-size:1.2rem}
+    .consent p{color:var(--muted);font-size:.82rem}
+    .consent .button-row{margin-top:16px}
+    .noscript{margin:20px;padding:16px;background:var(--amber-soft);color:#71491c;text-align:center}
+    @media(max-width:960px){.hero{grid-template-columns:1fr;gap:28px}.hero-copy{max-width:720px}.hero-visual{max-width:680px}.merchant-grid,.product-grid,.steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cart-layout,.checkout-layout{grid-template-columns:1fr}.summary-card{position:static}.merchant-hero{grid-template-columns:1fr}.merchant-hero-image{min-height:260px;max-height:340px}}
+    @media(max-width:680px){.container{width:min(100% - 24px,1180px)}.header-inner{align-items:flex-start}.brand{width:100%}.main-nav{width:100%;justify-content:flex-start}.nav-link{padding-inline:10px;font-size:.8rem}.cart-link{margin-left:auto}.view{padding-block:24px 50px}.hero{padding-top:18px}.hero h1{font-size:clamp(2.25rem,11vw,3.4rem)}.trust-row,.merchant-grid,.product-grid,.steps-grid{grid-template-columns:1fr}.section{padding-block:30px}.section-heading,.delivery-band{display:block}.section-heading .button,.delivery-time{margin-top:18px}.delivery-band{padding:24px}.delivery-time{display:inline-block}.merchant-hero-copy,.form-card,.newsletter-card{padding:22px}.form-grid,.payment-options{grid-template-columns:1fr}.field-full{grid-column:auto}.cart-item{grid-template-columns:64px minmax(0,1fr)}.cart-thumb{width:64px;height:64px}.cart-item-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.newsletter-form{align-items:stretch;flex-direction:column}.consent{right:16px;bottom:16px;left:16px;width:auto}}
+    @media(max-width:960px){.product-grid:has(.product-card:only-child){max-width:calc((100% - 20px)/2)}}
+    @media(max-width:680px){.product-grid:has(.product-card:only-child),.product-grid:has(.product-card:nth-child(2):last-child){grid-template-columns:1fr;max-width:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>  <a class="skip-link" href="#main-content" data-skip>Zum Inhalt springen</a>
+  <div class="demo-bar"><div class="container demo-bar-inner"><p><strong>Klickprototyp</strong> · Demo-Daten · keine echten Bestellungen oder Zahlungen</p><button class="demo-reset" type="button" data-action="reset">Demo zurücksetzen</button></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#start" aria-label="Sale’s FCE Startseite">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M25.5 5.5C16 5.8 9.2 10.1 8.2 17.1c-.7 4.8 3.1 8.2 7.4 7.4 6.7-1.2 9.7-8.7 9.9-19Z" fill="currentColor" opacity=".95"/><path d="M6 27c3.1-6.7 7.7-11.2 14-14.5" stroke="#E8A54B" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">Sale’s FCE</span><small>Regional für Freyung-Grafenau</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="#start" data-nav="start">Start</a>
+        <a class="nav-link" href="#produkte" data-nav="produkte">Produkte</a>
+        <a class="nav-link" href="#haendler/backstube-am-urban" data-nav="haendler">Händler</a>
+        <a class="nav-link cart-link" href="#warenkorb" data-nav="warenkorb" aria-label="Warenkorb öffnen">Warenkorb <span class="cart-count">9</span></a>
+      </nav>
+    </div>
+  </header>
+  <noscript><p class="noscript">Bitte aktiviere JavaScript, um den klickbaren Prototyp zu verwenden.</p></noscript>
+  <main id="main-content" tabindex="-1">
+    <section class="view active" data-view="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">Dein regionaler Marktplatz</span>
+            <h1 id="start-title">Deine Heimat.<span class="highlight">Online bestellt.<br>CO₂-neutral geliefert.</span></h1>
+            <p class="hero-copy">Frische Produkte von Bäckereien, Metzgereien und Hofläden aus deiner Region – gebündelt bestellt, gemeinsam geliefert und mit kurzer Strecke zu dir nach Hause.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#produkte">Regionale Produkte entdecken <span aria-hidden="true">→</span></a><a class="button button-secondary" href="#haendler/backstube-am-urban">Händler kennenlernen</a></div>
+          </div>
+          <div class="hero-visual">
+            <svg viewBox="0 0 560 410" role="img" aria-labelledby="hero-image-title">
+              <title id="hero-image-title">Illustration einer regionalen Lieferkiste mit Brot, Gemüse und Eiern</title>
+              <rect width="560" height="410" rx="32" fill="#DDE8D5"/><circle cx="458" cy="72" r="42" fill="#F3C877" opacity=".85"/>
+              <path d="M0 310C125 250 220 290 325 250c105-40 155-30 235 10v150H0Z" fill="#B8CDA9"/><path d="M0 350c140-55 265-20 360-55 70-25 135-20 200 5v110H0Z" fill="#8FAF82"/>
+              <path d="M128 180h304l-24 170H152Z" fill="#B97842"/><path d="M128 180h304l-8 45H136Z" fill="#D99A5F"/><path d="M172 180l20 170M388 180l-20 170" stroke="#8E552F" stroke-width="12" opacity=".55"/><path d="M110 180h340" stroke="#754325" stroke-width="18" stroke-linecap="round"/>
+              <path d="M205 178c-14-52 12-92 62-92 48 0 72 40 58 92" fill="#D99A55"/><path d="M225 112c18 8 32 8 48 0M218 137c25 9 52 9 78 0" stroke="#F4D49C" stroke-width="9" stroke-linecap="round"/>
+              <path d="M350 178c-5-70 12-112 55-126M380 178c10-55 34-82 70-91" stroke="#39704C" stroke-width="12" stroke-linecap="round"/><path d="M405 52c-35 2-52 20-52 48 30 2 49-15 52-48ZM450 87c-32-5-52 8-58 34 27 9 48-5 58-34Z" fill="#5E9164"/>
+              <circle cx="170" cy="155" r="34" fill="#F5F0DF"/><circle cx="205" cy="150" r="34" fill="#FFF9EA"/><circle cx="188" cy="125" r="34" fill="#F5F0DF"/>
+              <path d="M420 290h74v58h-74z" fill="#F7F1DF"/><path d="M420 290l37-28 37 28" fill="none" stroke="#1D4938" stroke-width="8" stroke-linejoin="round"/><path d="M457 262v86" stroke="#1D4938" stroke-width="8"/>
+            </svg>
+            <div class="floating-card"><span class="floating-icon" aria-hidden="true">↗</span><span><strong>Nächste Tour: Dienstag</strong><small>Lieferung zwischen 12 und 20 Uhr</small></span></div>
+          </div>
+        </div>
+        <div class="trust-row" aria-label="Vorteile"><div class="trust-item">6 regionale Pilot-Händler</div><div class="trust-item">Eine Bestellung, eine Tour</div><div class="trust-item">Persönlich aus der Region</div></div>
+        <section class="section" aria-labelledby="merchant-title">
+          <div class="section-heading"><div><span class="eyebrow">Menschen statt anonymer Ware</span><h2 id="merchant-title">Deine Händler aus der Nähe</h2><p>Lerne die Betriebe kennen, die dein Sortiment mit Handwerk und regionalen Zutaten füllen.</p></div></div>
+          <div class="merchant-grid">
+            <article class="card merchant-card">
+              <div class="merchant-photo"><svg viewBox="0 0 400 220" role="img" aria-label="Illustration der Backstube am Urban"><rect width="400" height="220" fill="#E8D7BC"/><circle cx="330" cy="45" r="55" fill="#F5E9D2"/><path d="M55 90 200 25l145 65" fill="#9A5D3B"/><path d="M75 90h250v110H75z" fill="#F7E9D2"/><path d="M95 110h75v90H95zM230 110h75v90h-75z" fill="#7EA0A0"/><path d="M180 200v-65h40v65" fill="#9A5D3B"/><path d="M40 200h320" stroke="#B98B5E" stroke-width="12" stroke-linecap="round"/><path d="M115 75h170" stroke="#F7E9D2" stroke-width="12" stroke-linecap="round"/></svg></div>
+              <div class="merchant-content"><span class="badge">★ Gründungspartner</span><h3>Backstube am Urban</h3><p>Handwerkliche Backwaren, sauerteiggeführt und in kleinen Chargen gebacken.</p><a class="text-button" href="#haendler/backstube-am-urban">Betrieb entdecken →</a></div>
+            </article>
+            <article class="card merchant-card">
+              <div class="merchant-photo"><svg viewBox="0 0 400 220" role="img" aria-label="Illustration der Metzgerei Höfl"><rect width="400" height="220" fill="#D9E1D5"/><circle cx="65" cy="50" r="45" fill="#EDF2E8"/><path d="M50 95 200 35l150 60" fill="#5E6D62"/><path d="M70 95h260v105H70z" fill="#F1EEE4"/><path d="M95 120h210v45H95z" fill="#9E4E45"/><path d="M95 120h210" stroke="#F7F2E8" stroke-width="8" stroke-dasharray="20 12"/><path d="M110 165v35M290 165v35" stroke="#5E6D62" stroke-width="12"/></svg></div>
+              <div class="merchant-content"><span class="badge">★ Gründungspartner</span><h3>Metzgerei Höfl</h3><p>Regionale Fleisch- und Wurstwaren mit transparenter Herkunft und persönlicher Beratung.</p><a class="text-button" href="#haendler/metzgerei-hoefl">Betrieb entdecken →</a></div>
+            </article>
+            <article class="card merchant-card">
+              <div class="merchant-photo"><svg viewBox="0 0 400 220" role="img" aria-label="Illustration des Hofladens Perlesreut"><rect width="400" height="220" fill="#DCE8D2"/><circle cx="325" cy="48" r="38" fill="#F2C66D"/><path d="M0 175 110 85l75 65 70-95 145 120v45H0Z" fill="#9EB98D"/><path d="M0 195 130 120l90 75 75-55 105 55v25H0Z" fill="#6F9464"/><path d="M145 120h115v80H145z" fill="#F2E5C9"/><path d="m130 120 72-55 73 55" fill="#A65E42"/><path d="M185 200v-50h35v50" fill="#7B513B"/></svg></div>
+              <div class="merchant-content"><span class="badge">★ Gründungspartner</span><h3>Hofladen Perlesreut</h3><p>Eier, Käse und Saisonware direkt vom Hof – frisch, ehrlich und ohne Umwege.</p><a class="text-button" href="#haendler/hofladen-perlesreut">Betrieb entdecken →</a></div>
+            </article>
+          </div>
+        </section>
+        <section class="section" aria-labelledby="how-title">
+          <div class="section-heading"><div><span class="eyebrow">Einfach regional einkaufen</span><h2 id="how-title">So funktioniert’s</h2></div></div>
+          <div class="steps-grid">
+            <article class="step"><span class="step-number">SCHRITT 01</span><h3>Lieblingsprodukte auswählen</h3><p>Du stellst deinen Warenkorb aus Produkten mehrerer Händler zusammen.</p></article>
+            <article class="step"><span class="step-number">SCHRITT 02</span><h3>Gemeinsam bestellen</h3><p>Wir bündeln die Bestellungen bis zum Cutoff und stimmen sie mit den Betrieben ab.</p></article>
+            <article class="step"><span class="step-number">SCHRITT 03</span><h3>An einer Tour empfangen</h3><p>Deine Lieferung kommt gebündelt am Dienstag oder Freitag zwischen 12 und 20 Uhr.</p></article>
+          </div>
+          <div class="delivery-band"><div><span class="eyebrow" style="color:#B7D7BD">Gut für die Region</span><h2>Weniger Einzelfahrten. Mehr Zusammenhalt.</h2><p>Die gebündelten Touren reduzieren leere Kilometer und bringen die Produkte aus deinem Landkreis direkt zu dir.</p></div><div class="delivery-time"><strong>Di & Fr</strong><small>12–20 Uhr</small></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" data-view="produkte" aria-labelledby="products-title"><div class="container">
+      <header class="page-header"><span class="eyebrow">Frisch aus der Region</span><h1 id="products-title">Regionales Sortiment</h1><p>Wähle Produkte verschiedener Händler und lege sie gemeinsam in deinen Warenkorb.</p></header>
+      <div class="filters" id="product-filters" aria-label="Nach Händler filtern"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Alle Produkte</button><button class="filter-button" type="button" data-filter="backstube-am-urban" aria-pressed="false">Backstube am Urban</button><button class="filter-button" type="button" data-filter="metzgerei-hoefl" aria-pressed="false">Metzgerei Höfl</button><button class="filter-button" type="button" data-filter="hofladen-perlesreut" aria-pressed="false">Hofladen Perlesreut</button></div>
+      <div class="product-grid" id="product-grid"></div>
+    </div></section>
+    <section class="view" data-view="haendler" aria-label="Händlardetails"><div class="container" id="merchant-detail"></div></section>
+    <section class="view" data-view="warenkorb" aria-labelledby="cart-title"><div class="container"><header class="page-header"><span class="eyebrow">Deine Auswahl</span><h1 id="cart-title">Warenkorb</h1><p>Alle Produkte deiner regionalen Händler in einer gemeinsamen Bestellung.</p></header><div id="cart-content"></div></div></section>
+
+    <section class="view" data-view="kasse" aria-labelledby="checkout-title"><div class="container">
+      <header class="page-header"><span class="eyebrow">Fast geschafft</span><h1 id="checkout-title">Kasse</h1><p>Prüfe deine Lieferdaten und wähle eine Zahlungsart. Im Prototyp wird nichts wirklich belastet.</p></header>
+      <div class="notice"><p><strong>Demo-Modus:</strong> Bitte keine echten Kontakt- oder Zahlungsdaten eingeben. Das Absenden erzeugt nur eine lokale Bestätigungsansicht.</p></div>
+      <div class="checkout-layout">
+        <form id="checkout-form">
+          <section class="form-card" aria-labelledby="address-title"><h2 id="address-title">Lieferadresse</h2><div class="form-grid">
+            <label class="field field-full">Vor- und Nachname<input name="name" autocomplete="name" required minlength="3" placeholder="Erika Mustermann"></label>
+            <label class="field field-full">E-Mail-Adresse<input name="email" type="email" autocomplete="email" required placeholder="erika@example.invalid"></label>
+            <label class="field field-full">Straße und Hausnummer<input name="street" autocomplete="street-address" required minlength="3" placeholder="Demo-Weg 1"></label>
+            <label class="field">Postleitzahl<input name="postal" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" placeholder="94078"></label>
+            <label class="field">Ort<input name="city" autocomplete="address-level2" required minlength="2" placeholder="Freyung"></label>
+            <label class="field field-full">Telefon (optional)<input name="phone" type="tel" autocomplete="tel" placeholder="Nur für die Demo"></label>
+          </div></section>
+          <section class="form-card" aria-labelledby="payment-title"><h2 id="payment-title">Zahlungsart</h2><div class="payment-options">
+            <label class="payment-option"><input type="radio" name="payment" value="card" checked><span><strong>Kreditkarte</strong><small>Demo, keine Kartendaten nötig</small></span></label>
+            <label class="payment-option"><input type="radio" name="payment" value="klarna"><span><strong>Klarna</strong><small>Später zahlen, nur als Ansicht</small></span></label>
+          </div><label class="check-field"><input type="checkbox" name="confirm-window" required><span>Ich bestätige das angezeigte Lieferfenster Dienstag zwischen 12 und 20 Uhr.</span></label></section>
+        </form>
+        <aside class="summary-card" aria-labelledby="checkout-summary-title"><h2 id="checkout-summary-title">Deine Bestellung</h2><div id="checkout-summary"></div><button class="button button-primary" type="submit" form="checkout-form" id="checkout-submit">Zahlungspflichtig bestellen</button><p class="summary-note">Prototyp: Es folgt keine echte Zahlung und keine E-Mail.</p></aside>
+      </div>
+    </div></section>
+    <section class="view" data-view="bestaetigung" aria-label="Bestellbestätigung"><div class="container" id="confirmation-content"></div></section>
+
+    <section class="view" data-view="impressum" aria-labelledby="imprint-title"><div class="container legal-content">
+      <header class="page-header"><span class="eyebrow">Rechtliches</span><h1 id="imprint-title">Impressum</h1></header>
+      <div class="notice"><p><strong>Nur Designprototyp:</strong> Dies ist kein echtes Impressum und keine Rechtsberatung.</p></div>
+      <section class="legal-section"><h2>Anbieter</h2><p>Sale’s FCE – Future Circular Economy<br>Musteranschrift in Perlesreut<br>Deutschland</p></section>
+      <section class="legal-section"><h2>Kontakt</h2><p>Für den Prototyp werden keine echten Kontaktdaten veröffentlicht.</p></section>
+      <section class="legal-section"><h2>Hinweis</h2><p>Vor einem produktiven Launch müssen alle Angaben vollständig ergänzt und rechtlich geprüft werden.</p></section>
+    </div></section>
+    <section class="view" data-view="datenschutz" aria-labelledby="privacy-title"><div class="container legal-content">
+      <header class="page-header"><span class="eyebrow">Rechtliches</span><h1 id="privacy-title">Datenschutzerklärung</h1></header>
+      <div class="notice"><p><strong>Nur Designprototyp:</strong> Diese Seite zeigt ausschließlich das geplante Layout und ersetzt keine Datenschutzerklärung.</p></div>
+      <section class="legal-section"><h2>Lokale Demo</h2><p>Der Prototyp lädt keine externen Dienste, überträgt keine Formulardaten und speichert keine Bestelldaten auf einem Server.</p></section>
+      <section class="legal-section"><h2>Warenkorb</h2><p>Deine Änderungen bestehen nur, solange diese Browserseite geöffnet ist. Ein Neuladen setzt die Demo-Daten zurück.</p></section>
+      <section class="legal-section"><h2>Produktiver Betrieb</h2><p>Hosting, Bestelldaten, Zahlungsdienstleister, E-Mail-Versand und Speicherdauern müssten vor dem Launch vollständig und rechtskonform beschrieben werden.</p></section>
+    </div></section>
+    <section class="view" data-view="newsletter" aria-labelledby="newsletter-title"><div class="container">
+      <header class="page-header"><span class="eyebrow">Regionale Neuigkeiten</span><h1 id="newsletter-title">Newsletter</h1><p>Neue Händler, Saisonprodukte und Tour-Informationen aus Freyung-Grafenau.</p></header>
+      <div class="newsletter-card"><h2>Bleib in deiner Region informiert</h2><p>Im echten Shop wäre hier ein Double-Opt-in vorgesehen. Diese Demo versendet keine E-Mails.</p>
+        <form class="newsletter-form" id="newsletter-form"><label class="field">E-Mail-Adresse<input name="email" type="email" required placeholder="name@example.invalid"></label><button class="button button-primary" type="submit">Anmelden</button></form><div id="newsletter-result" aria-live="polite"></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><strong>Sale’s FCE</strong><p>Deine Heimat. Online bestellt. CO₂-neutral geliefert.<br>Klickprototyp mit Demo-Inhalten – noch kein produktiver Verkauf.</p></div><nav class="footer-links" aria-label="Rechtliches und Service"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#newsletter">Newsletter</a><a href="#produkte">Sortiment</a></nav></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <aside class="consent" id="consent-banner" aria-labelledby="consent-title"><h2 id="consent-title">Deine Auswahl</h2><p>Dieser Prototyp lädt keine externen Dienste. Du kannst die Demo direkt fortsetzen; es wird keine Auswahl dauerhaft gespeichert.</p><div class="button-row"><button class="button button-secondary button-small" type="button" data-action="consent">Nur notwendige</button><button class="button button-primary button-small" type="button" data-action="consent">Alle akzeptieren</button></div></aside>
+
+  <script>
+    const merchants = [
+      { id: "backstube-am-urban", name: "Backstube am Urban", category: "Bäckerei & Café", location: "Perlesreut", story: "In unserer Backstube entstehen Brote und Feingebäck in kleinen Chargen. Lange Teigführung, regionale Zutaten und viel Handarbeit stehen bei uns im Mittelpunkt.", fact: "Seit Generationen im Handwerk" },
+      { id: "metzgerei-hoefl", name: "Metzgerei Höfl", category: "Metzgerei", location: "Freyung-Grafenau", story: "Wir verbinden klassisches Metzgerhandwerk mit transparenter Herkunft. Bei uns erhältst du regionale Fleisch- und Wurstwaren und eine persönliche Beratung.", fact: "Herkunft transparent erklärt" },
+      { id: "hofladen-perlesreut", name: "Hofladen Perlesreut", category: "Hofladen", location: "Perlesreut", story: "Unser Hofladen bringt Eier, Käse und Saisonware direkt vom Betrieb zu dir. Kurze Wege und frische Produkte machen den Unterschied.", fact: "Direkt vom Hof" }
+    ];
+    const products = [
+      { id: "bauernbrot", name: "Bauernbrot", merchantId: "backstube-am-urban", category: "Backwaren", price: 450, unit: "Laib", description: "Kräftiges Bauernbrot mit langer Teigführung.", art: "bread" },
+      { id: "frische-eier", name: "Frische Eier", merchantId: "hofladen-perlesreut", category: "Hofprodukte", price: 420, unit: "10er-Karton", description: "Frische Eier aus regionaler Haltung.", art: "eggs" },
+      { id: "apfelstrudel", name: "Apfelstrudel", merchantId: "backstube-am-urban", category: "Backwaren", price: 350, unit: "Stück", description: "Handgezogener Strudel mit Apfelfüllung.", art: "strudel" },
+      { id: "rindfleisch", name: "Rindfleisch", merchantId: "metzgerei-hoefl", category: "Fleisch & Wurst", price: 1290, unit: "500 g", description: "Regionales Rindfleisch nach Absprache.", art: "meat" },
+      { id: "hofkaese", name: "Hofkäse", merchantId: "hofladen-perlesreut", category: "Hofprodukte", price: 580, unit: "Stück", description: "Würziger Käse aus der Region.", art: "cheese" },
+      { id: "aepfel", name: "Regionale Äpfel", merchantId: "hofladen-perlesreut", category: "Obst & Gemüse", price: 320, unit: "kg", description: "Knackige Äpfel je nach Saisonangebot.", art: "apples" }
+    ];
+    const initialCart = { "bauernbrot": 7, "frische-eier": 2 };
+    const state = { cart: { ...initialCart }, filter: "all", lastOrder: null };
+    const currency = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+    const euro = cents => currency.format(cents / 100);
+    const getProduct = id => products.find(product => product.id === id);
+    const getMerchant = id => merchants.find(merchant => merchant.id === id);
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[character]);
+
+    function productArt(kind) {
+      const art = {
+        bread: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#E8DDC8"/><ellipse cx="200" cy="124" rx="125" ry="72" fill="#B97440"/><path d="M115 105c45-30 115-30 170 0M105 135c55-25 135-25 190 0" stroke="#E7B978" stroke-width="13" stroke-linecap="round"/><path d="M155 70l-20 45M205 62l-20 48M255 70l-20 45" stroke="#F3D49C" stroke-width="10" stroke-linecap="round"/></svg>',
+        eggs: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#DDE8D5"/><path d="M75 135h250l-25 65H100Z" fill="#A8B7A0"/><path d="M75 135 110 90h180l35 45" fill="#C8D3BE"/><ellipse cx="145" cy="105" rx="35" ry="45" fill="#FFF9E9"/><ellipse cx="205" cy="95" rx="35" ry="45" fill="#F5EDD8"/><ellipse cx="265" cy="105" rx="35" ry="45" fill="#FFF9E9"/><path d="M95 160h210" stroke="#7E9177" stroke-width="8"/></svg>',
+        strudel: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#E9D9C4"/><path d="M75 155c25-85 80-110 125-70 45-40 100-15 125 70-70 35-180 35-250 0Z" fill="#C98545"/><path d="M105 140c60-35 130-35 190 0M120 115c50-25 110-25 160 0M145 90c35-15 75-15 110 0" stroke="#F0C17D" stroke-width="10" stroke-linecap="round"/><circle cx="305" cy="65" r="22" fill="#A94D3F"/></svg>',
+        meat: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#DDE3DA"/><rect x="85" y="45" width="230" height="140" rx="18" fill="#F5F1E8" stroke="#9AA99B" stroke-width="6"/><path d="M85 85h230" stroke="#A94F46" stroke-width="28"/><path d="M140 125c35-35 85-35 120 0-35 35-85 35-120 0Z" fill="#B96A5E"/><circle cx="200" cy="125" r="22" fill="#F1D7C8"/></svg>',
+        cheese: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#EEE5C9"/><path d="m80 155 190-95 55 100-245 20Z" fill="#E7B94F"/><path d="m80 155 245-95-10 35-235 85Z" fill="#F5D77E"/><circle cx="190" cy="145" r="13" fill="#C8933D"/><circle cx="260" cy="120" r="10" fill="#C8933D"/><circle cx="150" cy="165" r="8" fill="#C8933D"/></svg>',
+        apples: '<svg viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#DCE8D2"/><circle cx="155" cy="125" r="65" fill="#B94F42"/><circle cx="245" cy="125" r="65" fill="#D66A45"/><path d="M155 65c0-25 15-35 35-40M245 65c0-25 15-35 35-40" stroke="#5D743F" stroke-width="9" stroke-linecap="round"/><path d="M180 45c25-20 50-15 60 5-25 15-45 12-60-5ZM270 45c25-20 50-15 60 5-25 15-45 12-60-5Z" fill="#6E9654"/></svg>'
+      };
+      return art[kind] || art.bread;
+    }
+
+    function merchantArt(merchantId) {
+      if (merchantId === "metzgerei-hoefl") return '<svg viewBox="0 0 500 360" aria-hidden="true"><rect width="500" height="360" fill="#D9E1D5"/><circle cx="80" cy="70" r="70" fill="#EDF2E8"/><path d="M45 150 250 45l205 105" fill="#5E6D62"/><path d="M75 150h350v160H75z" fill="#F1EEE4"/><path d="M110 190h280v65H110z" fill="#9E4E45"/><path d="M110 190h280" stroke="#F7F2E8" stroke-width="12" stroke-dasharray="28 16"/><path d="M120 310v30M380 310v30" stroke="#5E6D62" stroke-width="16"/></svg>';
+      if (merchantId === "hofladen-perlesreut") return '<svg viewBox="0 0 500 360" aria-hidden="true"><rect width="500" height="360" fill="#DCE8D2"/><circle cx="410" cy="70" r="52" fill="#F2C66D"/><path d="M0 275 140 120l95 90 90-125 175 155v120H0Z" fill="#9EB98D"/><path d="M0 310 160 200l110 100 95-75 135 85v50H0Z" fill="#6F9464"/><path d="M175 190h155v130H175z" fill="#F2E5C9"/><path d="m150 190 102-80 103 80" fill="#A65E42"/><path d="M225 320v-80h50v80" fill="#7B513B"/></svg>';
+      return '<svg viewBox="0 0 500 360" aria-hidden="true"><rect width="500" height="360" fill="#E8D7BC"/><circle cx="415" cy="65" r="70" fill="#F5E9D2"/><path d="M45 145 250 45l205 100" fill="#9A5D3B"/><path d="M75 145h350v165H75z" fill="#F7E9D2"/><path d="M105 180h100v130H105zM295 180h100v130H295z" fill="#7EA0A0"/><path d="M225 310v-95h50v95" fill="#9A5D3B"/><path d="M40 310h420" stroke="#B98B5E" stroke-width="16" stroke-linecap="round"/><path d="M140 115h220" stroke="#F7E9D2" stroke-width="16" stroke-linecap="round"/></svg>';
+    }
+
+    function cartEntries() {
+      return Object.entries(state.cart).filter(([, quantity]) => quantity > 0).map(([id, quantity]) => ({ product: getProduct(id), quantity })).filter(entry => entry.product);
+    }
+
+    function calculateTotals() {
+      const entries = cartEntries();
+      const subtotal = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
+      const count = entries.reduce((sum, entry) => sum + entry.quantity, 0);
+      const deliveryFee = subtotal === 0 || subtotal >= 8000 ? 0 : 499;
+      return { entries, subtotal, count, deliveryFee, total: subtotal + deliveryFee };
+    }
+
+    function productCard(product) {
+      const merchant = getMerchant(product.merchantId);
+      return `<article class="card product-card"><div class="product-image">${productArt(product.art)}</div><div class="product-content"><p class="product-category">${escapeHtml(product.category)}</p><h3>${escapeHtml(product.name)}</h3><a class="product-merchant" href="#haendler/${merchant.id}">${escapeHtml(merchant.name)} <span aria-hidden="true">→</span></a><p class="product-description">${escapeHtml(product.description)}</p><div class="product-footer"><span class="price">${euro(product.price)}<small>pro ${escapeHtml(product.unit)}</small></span><button class="button button-primary button-small" type="button" data-add="${product.id}" aria-label="${escapeHtml(product.name)} in den Warenkorb">Hinzufügen <span aria-hidden="true">+</span></button></div></div></article>`;
+    }
+
+    function deliveryCard() {
+      return `<section class="delivery-card" aria-label="Lieferfenster"><h3><span aria-hidden="true">↗</span> Deine Lieferung</h3><p><strong>Dienstag, 12–20 Uhr</strong></p><p>Bestellschluss: Sonntag, 23:59 Uhr</p><p>Gebündelte Tour mit Produkten mehrerer Händler.</p></section>`;
+    }
+
+    function renderCartCount() {
+      const { count } = calculateTotals();
+      document.querySelectorAll(".cart-count").forEach(element => { element.textContent = count; });
+      document.querySelector(".cart-link").setAttribute("aria-label", `Warenkorb öffnen, ${count} Artikel`);
+    }
+
+    function renderProducts() {
+      const visibleProducts = state.filter === "all" ? products : products.filter(product => product.merchantId === state.filter);
+      document.getElementById("product-grid").innerHTML = visibleProducts.map(productCard).join("");
+      document.querySelectorAll("[data-filter]").forEach(button => {
+        const active = button.dataset.filter === state.filter;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function renderMerchant(merchantId) {
+      const merchant = getMerchant(merchantId) || merchants[0];
+      const merchantProducts = products.filter(product => product.merchantId === merchant.id);
+      document.getElementById("merchant-detail").innerHTML = `<a class="text-button" href="#start">← Alle Händler</a><div class="merchant-hero" style="margin-top:18px"><div class="merchant-hero-image">${merchantArt(merchant.id)}</div><div class="merchant-hero-copy"><span class="badge">★ Gründungspartner</span><span class="eyebrow">${escapeHtml(merchant.category)}</span><h1>${escapeHtml(merchant.name)}</h1><p>${escapeHtml(merchant.story)}</p><div class="merchant-facts"><span class="badge badge-green">${escapeHtml(merchant.location)}</span><span class="badge badge-green">${escapeHtml(merchant.fact)}</span></div></div></div><section class="section" aria-labelledby="assortment-title"><div class="section-heading"><div><span class="eyebrow">Direkt vom Betrieb</span><h2 id="assortment-title">Sortiment</h2></div></div><div class="product-grid">${merchantProducts.map(productCard).join("")}</div></section>`;
+    }
+
+    function renderCart() {
+      const totals = calculateTotals();
+      const container = document.getElementById("cart-content");
+      if (totals.entries.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-icon" aria-hidden="true">○</div><h2>Dein Warenkorb ist leer</h2><p>Entdecke regionale Produkte und stelle deine erste gemeinsame Bestellung zusammen.</p><a class="button button-primary" href="#produkte">Produkte entdecken</a></div>${deliveryCard()}`;
+        return;
+      }
+      const minimumRemaining = Math.max(0, 3000 - totals.subtotal);
+      const freeRemaining = Math.max(0, 8000 - totals.subtotal);
+      const minimumProgress = Math.min(100, totals.subtotal / 3000 * 100);
+      const freeProgress = Math.min(100, totals.subtotal / 8000 * 100);
+      const items = totals.entries.map(({ product, quantity }) => {
+        const merchant = getMerchant(product.merchantId);
+        return `<article class="cart-item"><div class="cart-thumb">${productArt(product.art)}</div><div class="cart-item-info"><h3>${escapeHtml(product.name)}</h3><a href="#haendler/${merchant.id}">${escapeHtml(merchant.name)}</a><p>${euro(product.price)} pro ${escapeHtml(product.unit)}</p></div><div class="cart-item-actions"><div class="quantity-control" aria-label="Menge ändern"><button type="button" data-decrease="${product.id}" aria-label="Menge von ${escapeHtml(product.name)} verringern">−</button><span class="quantity-value" aria-label="Menge: ${quantity}">${quantity}</span><button type="button" data-increase="${product.id}" aria-label="Menge von ${escapeHtml(product.name)} erhöhen">+</button></div><strong class="item-price">${euro(product.price * quantity)}</strong><button class="remove-button" type="button" data-remove="${product.id}">Entfernen</button></div></article>`;
+      }).join("");
+      container.innerHTML = `<div class="cart-layout"><div><div class="cart-list">${items}</div>${deliveryCard()}<button class="text-button" type="button" data-action="clear-cart" style="margin-top:18px">Warenkorb leeren</button></div><aside class="summary-card" aria-labelledby="cart-summary-title"><h2 id="cart-summary-title">Zusammenfassung</h2><div class="summary-row"><span>Warenwert</span><strong>${euro(totals.subtotal)}</strong></div><div class="summary-row"><span>Liefergebühr</span><strong>${totals.deliveryFee === 0 ? "Kostenlos" : euro(totals.deliveryFee)}</strong></div><div class="summary-row summary-total"><span>Gesamt</span><strong>${euro(totals.total)}</strong></div><div class="progress-block"><div class="progress-label"><span>Mindestbestellwert 30 €</span><span>${Math.round(minimumProgress)} %</span></div><div class="progress"><span style="width:${minimumProgress}%"></span></div><p class="progress-copy">${minimumRemaining === 0 ? "Mindestbestellwert erreicht." : `Noch ${euro(minimumRemaining)} bis zum Mindestbestellwert.`}</p></div><div class="progress-block"><div class="progress-label"><span>Portofrei ab 80 €</span><span>${Math.round(freeProgress)} %</span></div><div class="progress"><span style="width:${freeProgress}%"></span></div><p class="progress-copy">${freeRemaining === 0 ? "Deine Lieferung ist portofrei." : `Noch ${euro(freeRemaining)} bis zur portofreien Lieferung.`}</p></div><button class="button button-primary" type="button" data-action="checkout" ${minimumRemaining > 0 ? "disabled" : ""}>Zur Kasse <span aria-hidden="true">→</span></button><p class="summary-note">Preise und Verfügbarkeit werden im echten Shop serverseitig geprüft.</p></aside></div>`;
+    }
+
+    function summaryRows(totals) {
+      return `<div class="summary-row"><span>Warenwert</span><strong>${euro(totals.subtotal)}</strong></div><div class="summary-row"><span>Liefergebühr</span><strong>${totals.deliveryFee === 0 ? "Kostenlos" : euro(totals.deliveryFee)}</strong></div><div class="summary-row summary-total"><span>Gesamt</span><strong>${euro(totals.total)}</strong></div>`;
+    }
+
+    function renderCheckout() {
+      const totals = calculateTotals();
+      const items = totals.entries.map(({ product, quantity }) => `<div class="checkout-item"><span>${quantity} × ${escapeHtml(product.name)}</span><span>${euro(product.price * quantity)}</span></div>`).join("");
+      document.getElementById("checkout-summary").innerHTML = `<div class="checkout-items">${items || "<p>Dein Warenkorb ist leer.</p>"}</div>${summaryRows(totals)}${deliveryCard()}`;
+      document.getElementById("checkout-submit").disabled = totals.subtotal < 3000;
+    }
+
+    function renderConfirmation() {
+      const container = document.getElementById("confirmation-content");
+      if (!state.lastOrder) {
+        container.innerHTML = '<div class="empty-state"><h1>Noch keine Demo-Bestellung</h1><p>Lege Produkte in den Warenkorb und durchlaufe die Demo-Kasse.</p><a class="button button-primary" href="#produkte">Zum Sortiment</a></div>';
+        return;
+      }
+      const order = state.lastOrder;
+      container.innerHTML = `<div class="confirmation"><div class="confirmation-icon" aria-hidden="true">✓</div><span class="eyebrow">Demo erfolgreich</span><h1>Danke für deine Demo-Bestellung!</h1><p>So könnte die Bestätigungsseite nach einem echten Einkauf aussehen.</p><div class="confirmation-card"><div class="summary-row"><span>Demo-Bestellnummer</span><strong>${escapeHtml(order.number)}</strong></div><div class="summary-row"><span>Artikel</span><strong>${order.count}</strong></div><div class="summary-row"><span>Lieferfenster</span><strong>Dienstag, 12–20 Uhr</strong></div><div class="summary-row summary-total"><span>Demo-Gesamtbetrag</span><strong>${euro(order.total)}</strong></div><div class="notice notice-success"><p>Die Bestätigung würde an <strong>${escapeHtml(order.email)}</strong> gesendet. In diesem Prototyp wird keine E-Mail versendet.</p></div></div><div class="button-row"><a class="button button-primary" href="#produkte">Zurück zum Shop</a><button class="button button-secondary" type="button" data-action="reset">Demo zurücksetzen</button></div></div>`;
+    }
+
+    function renderRoute() {
+      const rawRoute = window.location.hash.slice(1) || "start";
+      if (rawRoute === "main-content") return;
+      const [requestedView, parameter] = rawRoute.split("/");
+      const availableViews = Array.from(document.querySelectorAll("[data-view]")).map(view => view.dataset.view);
+      const viewName = availableViews.includes(requestedView) ? requestedView : "start";
+      document.querySelectorAll("[data-view]").forEach(view => view.classList.toggle("active", view.dataset.view === viewName));
+      document.querySelectorAll("[data-nav]").forEach(link => {
+        const active = link.dataset.nav === viewName;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      const titles = { start: "Sale’s FCE – Klickprototyp", produkte: "Produkte", haendler: "Händler", warenkorb: "Warenkorb", kasse: "Kasse", bestaetigung: "Demo-Bestellung", impressum: "Impressum", datenschutz: "Datenschutz", newsletter: "Newsletter" };
+      document.title = viewName === "start" ? titles.start : `${titles[viewName] || "Sale’s FCE"} | Sale’s FCE`;
+      if (viewName === "produkte") renderProducts();
+      if (viewName === "haendler") renderMerchant(parameter);
+      if (viewName === "warenkorb") renderCart();
+      if (viewName === "kasse") renderCheckout();
+      if (viewName === "bestaetigung") renderConfirmation();
+      window.scrollTo(0, 0);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function renderCommerce() {
+      renderCartCount();
+      renderCart();
+      renderCheckout();
+    }
+
+    function resetDemo() {
+      state.cart = { ...initialCart };
+      state.filter = "all";
+      state.lastOrder = null;
+      document.getElementById("checkout-form").reset();
+      document.getElementById("newsletter-form").reset();
+      document.getElementById("newsletter-result").innerHTML = "";
+      renderProducts();
+      renderCommerce();
+      window.location.hash = "start";
+      renderRoute();
+      showToast("Demo-Daten wurden zurückgesetzt.");
+    }
+
+    document.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) {
+        const product = getProduct(addButton.dataset.add);
+        state.cart[product.id] = (state.cart[product.id] || 0) + 1;
+        renderCommerce();
+        showToast(`${product.name} wurde zum Warenkorb hinzugefügt.`);
+        return;
+      }
+      const increaseButton = event.target.closest("[data-increase]");
+      if (increaseButton) {
+        const id = increaseButton.dataset.increase;
+        state.cart[id] = (state.cart[id] || 0) + 1;
+        renderCommerce();
+        return;
+      }
+      const decreaseButton = event.target.closest("[data-decrease]");
+      if (decreaseButton) {
+        const id = decreaseButton.dataset.decrease;
+        state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1);
+        if (state.cart[id] === 0) delete state.cart[id];
+        renderCommerce();
+        return;
+      }
+      const removeButton = event.target.closest("[data-remove]");
+      if (removeButton) {
+        const product = getProduct(removeButton.dataset.remove);
+        delete state.cart[product.id];
+        renderCommerce();
+        showToast(`${product.name} wurde entfernt.`);
+        return;
+      }
+      const filterButton = event.target.closest("[data-filter]");
+      if (filterButton) {
+        state.filter = filterButton.dataset.filter;
+        renderProducts();
+        return;
+      }
+      const actionButton = event.target.closest("[data-action]");
+      if (actionButton) {
+        const action = actionButton.dataset.action;
+        if (action === "reset") resetDemo();
+        if (action === "clear-cart") {
+          state.cart = {};
+          renderCommerce();
+          showToast("Der Demo-Warenkorb wurde geleert.");
+        }
+        if (action === "checkout" && calculateTotals().subtotal >= 3000) window.location.hash = "kasse";
+        if (action === "consent") {
+          document.getElementById("consent-banner").hidden = true;
+          showToast("Die Demo kann fortgesetzt werden.");
+        }
+        return;
+      }
+      const skipLink = event.target.closest("[data-skip]");
+      if (skipLink) {
+        event.preventDefault();
+        document.getElementById("main-content").focus();
+      }
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const totals = calculateTotals();
+      if (totals.subtotal < 3000) {
+        showToast("Der Mindestbestellwert ist noch nicht erreicht.");
+        return;
+      }
+      const data = new FormData(form);
+      state.lastOrder = { number: "DEMO-1042", email: data.get("email"), count: totals.count, total: totals.total };
+      state.cart = {};
+      form.reset();
+      renderCommerce();
+      window.location.hash = "bestaetigung";
+      renderRoute();
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      document.getElementById("newsletter-result").innerHTML = '<div class="notice notice-success"><p><strong>Demo-Anmeldung erfasst.</strong> Im produktiven Shop würdest du jetzt eine Double-Opt-in-E-Mail erhalten. Hier wird nichts versendet.</p></div>';
+      form.reset();
+    });
+
+    window.addEventListener("hashchange", renderRoute);
+    renderProducts();
+    renderCommerce();
+    renderRoute();
+  </script></body>
+</html>
