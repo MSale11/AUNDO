@@ -40,6 +40,10 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -no-color .github/workflows/*.yml
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -68,6 +72,8 @@ jobs:
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      ENV_DIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - name: Create isolated deployment environment
@@ -127,7 +133,7 @@ jobs:
             exit 1
           fi
           grep -q CONFIRM_DEPLOY=production /tmp/sales-fce-deploy-guard.log
-          docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -e ACME_EMAIL=ci-admin@example.invalid -e PRODUCTION_DOMAIN=sales-fce.de -e STAGING_DOMAIN=staging.sales-fce.de caddy:2-alpine validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -e ACME_EMAIL=ci-admin@example.invalid -e PRODUCTION_DOMAIN=sales-fce.de -e STAGING_DOMAIN=staging.sales-fce.de caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Start staging with the production image
         env:
           ENV_DIR: ${{ github.workspace }}

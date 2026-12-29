@@ -34,8 +34,8 @@ jobs:
       DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
-      SSH_KEY_PATH: ${{ runner.temp }}/sales-fce-deploy-key
-      KNOWN_HOSTS_PATH: ${{ runner.temp }}/sales-fce-known-hosts
+      SSH_KEY_PATH: /tmp/sales-fce-deploy-key
+      KNOWN_HOSTS_PATH: /tmp/sales-fce-known-hosts
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -68,3 +68,6 @@ jobs:
           chmod 644 "$KNOWN_HOSTS_PATH"
       - name: Deploy the verified commit to production
         run: ./scripts/deploy-remote.sh production "$RELEASE_SHA"
+      - name: Remove temporary SSH material
+        if: always()
+        run: rm -f "$SSH_KEY_PATH" "$KNOWN_HOSTS_PATH"

@@ -20,6 +20,11 @@ validate_runtime_environment "$environment"
 chmod 600 "$ENV_DIR/.env.deploy" "$ENV_DIR/.env.production" "$ENV_DIR/.env.staging"
 
 compose config --quiet
+if [[ "$environment" == production ]] && docker inspect sales-fce-production-postgres > /dev/null 2>&1; then
+  compose up -d postgres-production
+  wait_for_health sales-fce-production-postgres postgres-production 60
+  "$script_dir/backup.sh" production
+fi
 compose up -d --build "app-$environment"
 compose up -d caddy uptime-kuma
 wait_for_health "sales-fce-$environment-app" "app-$environment" 60
