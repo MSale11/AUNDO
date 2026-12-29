@@ -21,10 +21,12 @@ cp .env.example .env
 | `DATABASE_URL` | PostgreSQL-Verbindung für Prozesse auf dem Host |
 | `POSTGRES_PASSWORD` | Lokales Passwort für den PostgreSQL-Container |
 | `APP_URL` | Öffentliche Basis-URL der Anwendung; lokal `http://127.0.0.1:3000` |
+| `TRUSTED_PROXIES` | Kommagetrennte vertrauenswürdige Proxy-IPs/CIDR-Bereiche für Client-IP und Rate-Limits; standardmäßig `127.0.0.1` |
 | `BETTER_AUTH_SECRET` | Eigener langer Zufallswert für Better Auth |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Gemeinsam zu setzende Zugangsdaten für den vom Seed provisionierten Admin |
 | `ADMIN_NAME` | Optionaler Anzeigename des Admin-Kontos |
 | `UPLOAD_DIR` | Persistenter Pfad für Produktbilder, standardmäßig `.data/uploads` |
+| `MOCK_MAIL_OUTBOX_PATH` | Optionale lokale JSONL-Outbox für Mail-Mocks; enthält schützenswerte Nachrichten und Tokens, nie produktiv verwenden |
 | `SHOP_MINIMUM_ORDER_VALUE_CENTS` | Mindestbestellwert in Cent |
 | `SHOP_DELIVERY_FEE_CENTS` | Liefergebühr in Cent |
 | `SHOP_FREE_DELIVERY_FROM_CENTS` | Portofrei-Grenze in Cent |
@@ -99,4 +101,4 @@ Der Demo-Seed wird mit `npm run prisma:seed` ausgeführt und verwendet ausschlie
 
 Die mitgelieferte `.env.example` verwendet `PAYMENT_PROVIDER=mock` und `MAIL_TRANSPORT=mock`, sodass der vollständige Kaufprozess lokal und in CI ohne echte Zugangsdaten testebar ist. `APP_URL` zeigt dabei auf `http://127.0.0.1:3000`.
 
-Für echte Zahlungen und SMTP sind `PAYMENT_PROVIDER=mollie`, `MAIL_TRANSPORT=smtp`, `ALLOW_MOCK_SERVICES=false` sowie die in `.env.example` bezeichneten Zugangsdaten zu setzen. Voraussetzungen, Webhook-Anforderungen und die externe Abnahme stehen in [Checkout, Zahlungen und Bestellbestätigung](06-checkout-payments.md). Secrets werden niemals committed oder im Chat geteilt.
+Für echte Zahlungen und SMTP sind `PAYMENT_PROVIDER=mollie`, `MAIL_TRANSPORT=smtp`, `ALLOW_MOCK_SERVICES=false` sowie die in `.env.example` bezeichneten Zugangsdaten zu setzen. Voraussetzungen, Webhook-Anforderungen und die externe Abnahme stehen in [Checkout, Zahlungen und Bestellbestätigung](06-checkout-payments.md). Newsletter-Double-Opt-in, die schützenswerte Mock-Outbox, `TRUSTED_PROXIES` und die Rate-Limits sind in [Recht, Datenschutz und Security](08-recht-datenschutz.md) dokumentiert. Secrets werden niemals committed oder im Chat geteilt.

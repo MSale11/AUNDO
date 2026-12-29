@@ -16,5 +16,7 @@ Neue Ideen werden hier gesammelt und erst nach ausdrücklicher Freigabe implemen
 - Echte Mollie-Testmode-Abnahme mit Test-API-Key, aktivierten Zahlarten und öffentlich erreichbarem HTTPS-Webhook.
 - Echter SMTP-Versand über mailbox.org einschließlich Wiederholungstest.
 - Steuerlich prüffähige Belegdaten sowie Korrekturen und nachträgliche Erstattungen bereits exportierter Abrechnungsmonate.
-- CSP-Nonce oder Hash für das statische Inline-Script zur Warenkorbleerung bei der Security-Härtung.
+- Anwaltliche Vervollständigung und Prüfung von Impressum, Datenschutz, AGB und Widerruf einschließlich aller Platzhalter, Speicherfristen und Steuerangaben.
+- Newsletter-Abmeldelink, Versandprozess und Protokollierung vor dem ersten echten Newsletter; Consent-Nachweis vor dem Einsatz optionaler Dienste.
+- Produktionsproxy und `TRUSTED_PROXIES` in Phase 6 festlegen; die App ausschließlich über Caddy erreichbar machen und die Single-Instance-Grenze der Rate-Limits prüfen.
 - Umgang mit gewichteten Produkten und möglichen Mengennachkommastellen.
