@@ -20,6 +20,11 @@ cp .env.example .env
 | `NEXT_TELEMETRY_DISABLED` | Deaktiviert die anonyme Next.js-Telemetry mit `1` |
 | `DATABASE_URL` | PostgreSQL-Verbindung für Prozesse auf dem Host |
 | `POSTGRES_PASSWORD` | Lokales Passwort für den PostgreSQL-Container |
+| `APP_URL` | Öffentliche Basis-URL der Anwendung; lokal `http://127.0.0.1:3000` |
+| `BETTER_AUTH_SECRET` | Eigener langer Zufallswert für Better Auth |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Gemeinsam zu setzende Zugangsdaten für den vom Seed provisionierten Admin |
+| `ADMIN_NAME` | Optionaler Anzeigename des Admin-Kontos |
+| `UPLOAD_DIR` | Persistenter Pfad für Produktbilder, standardmäßig `.data/uploads` |
 | `SHOP_MINIMUM_ORDER_VALUE_CENTS` | Mindestbestellwert in Cent |
 | `SHOP_DELIVERY_FEE_CENTS` | Liefergebühr in Cent |
 | `SHOP_FREE_DELIVERY_FROM_CENTS` | Portofrei-Grenze in Cent |
@@ -31,7 +36,7 @@ cp .env.example .env
 | `DELIVERY_END_HOUR` | Ende des Lieferfensters als Stunde |
 | `DELIVERY_CUTOFF_TIME` | Bestell-Cutoff im Format `HH:MM` in Europe/Berlin |
 
-Für die lokale Entwicklung in `.env` bei `POSTGRES_PASSWORD` und `DATABASE_URL` denselben Wert statt `change-me` einsetzen.
+Für die lokale Entwicklung in `.env` bei `POSTGRES_PASSWORD` und `DATABASE_URL` denselben Wert statt `change-me` einsetzen. Vor dem Seed außerdem `BETTER_AUTH_SECRET`, `ADMIN_EMAIL` und `ADMIN_PASSWORD` setzen. Die öffentliche Registrierung ist deaktiviert; der Admin-Login liegt unter `/admin/login`.
 
 ## Installation ohne Docker
 
@@ -56,11 +61,12 @@ docker compose exec app npm run prisma:seed
 Die Dienste sind über folgende Loopback-Adressen erreichbar:
 
 - Next.js: `http://127.0.0.1:3000`
+- Admin-Login: `http://127.0.0.1:3000/admin/login`
 - PostgreSQL: `127.0.0.1:5432`
 
 Der App-Container erhält seine `DATABASE_URL` aus Compose und verwendet den Hostnamen `postgres`. Die `.env`-Datei bleibt für Prozesse auf dem Host maßgeblich. Die Umgebung wird mit `docker compose down` gestoppt.
 
-Die initiale Migration erzeugt die Datenbanktabellen. Der idempotente Seed ergänzt Demo-Händler, Demo-Produkte und Standardwerte, sodass die Shop-Seiten lokal Inhalte anzeigen.
+Die Migrationen erzeugen die Datenbanktabellen einschließlich Better Auth. Der idempotente Seed ergänzt Demo-Händler, Demo-Produkte, Standardwerte und optional den konfigurierten Admin, sodass die Shop-Seiten lokal Inhalte anzeigen. Vorhandene Shop-Konfiguration wird nicht überschrieben.
 
 ## Tests
 
@@ -73,12 +79,17 @@ Für E2E-Tests muss PostgreSQL migriert und geseedet sein. Playwright startet di
 
 ```bash
 npx playwright install chromium
+set -a
+. ./.env
+set +a
 npm run test:e2e
 ```
 
+Das Exportieren der `.env` stellt sicher, dass Testrunner und App dieselben Admin-Zugangsdaten verwenden. Die E2E-Tests laufen mit einem Worker, weil sie sich eine Datenbank teilen. Admin-Tests stellen die Standardkonfiguration nach jedem Test wieder her.
+
 ## Datenbankschema
 
-Das Schema liegt in `prisma/schema.prisma`. Die initiale Migration liegt in `prisma/migrations/20261229155545_init/migration.sql`.
+Das Schema liegt in `prisma/schema.prisma`. Die versionierten Migrationen liegen in `prisma/migrations`; Phase 4 ergänzt unter anderem `20261229173517_admin_auth` für Better Auth.
 
 Auf einer leeren lokalen Datenbank werden die versionierten Migrationen mit `npm run prisma:migrate:deploy` angewendet. Weitere Schemaänderungen werden erst nach Freigabe mit `npx prisma migrate dev` erzeugt und versioniert. CI prüft bei jedem Push die Migration und einen anschließenden Schema-Diff gegen ephemeres PostgreSQL.
 

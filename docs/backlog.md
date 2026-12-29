@@ -15,6 +15,6 @@ Neue Ideen werden hier gesammelt und erst nach ausdrücklicher Freigabe implemen
 - Klarna-Capture bei Auslieferung einschließlich Fehler- und Teilerstattungsprozessen.
 - Echte Mollie-Testmode-Abnahme mit Test-API-Key, aktivierten Zahlarten und öffentlich erreichbarem HTTPS-Webhook.
 - Echter SMTP-Versand über mailbox.org einschließlich Wiederholungstest.
-- Brutto- oder Netto-Definition des Händlerumsatzes und steuerlich prüffähige Belegdaten.
-- Verteilung der Liefergebühr in der Händlerabrechnung.
+- Steuerlich prüffähige Belegdaten sowie Korrekturen und nachträgliche Erstattungen bereits exportierter Abrechnungsmonate.
+- CSP-Nonce oder Hash für das statische Inline-Script zur Warenkorbleerung bei der Security-Härtung.
 - Umgang mit gewichteten Produkten und möglichen Mengennachkommastellen.

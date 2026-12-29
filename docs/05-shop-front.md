@@ -19,11 +19,11 @@ Die Katalogrouten sind mit `force-dynamic` als serverseitig zur Laufzeit gerende
 npm run prisma:seed
 ```
 
-Der Seed ist ausschließlich für lokale Entwicklung, Tests und CI vorgesehen. Vor einem produktiven Betrieb muss er durch einen freigegebenen Pflegeprozess für echte Händlerdaten ersetzt werden.
+Der Seed ist ausschließlich für lokale Entwicklung, Tests und CI vorgesehen. Vor einem produktiven Betrieb muss er durch einen freigegebenen Pflegeprozess für echte Händlerdaten ersetzt werden. Vorhandene Konfigurationswerte werden beim erneuten Seeden nicht überschrieben.
 
 ## Warenkorb und Gebühren
 
-Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `localStorage` gespeichert. Gespeicherte Daten werden beim Lesen validiert. Die Client-Preise dienen nur der Anzeige; der Checkout in Phase 3 prüft Artikel, aktive Produkte und sämtliche Preise serverseitig erneut. Erst eine bestätigte Retourseite nach `PAID` oder `ACCEPTED` leert den Browser-Warenkorb.
+Der Warenkorb wird im Browser unter dem Schlüssel `sales-fce-cart-v1` in `localStorage` gespeichert. Gespeicherte Daten werden beim Lesen validiert. Die Client-Preise dienen nur der Anzeige; der Checkout in Phase 3 prüft Artikel, aktive Produkte und sämtliche Preise serverseitig erneut. Erst eine bestätigte Retourseite nach `PAID` oder `ACCEPTED` leert den Browser-Warenkorb. Ein statisches Inline-Script löscht den Speicher bereits beim HTML-Parsing; ein Layout-Effekt synchronisiert zusätzlich den React-State. Die Hintergrundentscheidung ist als ADR-018 dokumentiert.
 
 `src/commerce/cart.ts` berechnet reine, testbare Summen:
 
@@ -46,7 +46,7 @@ Der Checkout ist unter `/kasse` mit den in `docs/06-checkout-payments.md` dokume
 - Bestellungen genau zum Cutoff werden noch berücksichtigt; danach gilt die nächste Tour.
 - Die Umrechnung verwendet `Intl.DateTimeFormat` mit `Europe/Berlin` und niemals einen festen UTC-Offset.
 
-Unit-Tests decken Winterzeit, Sommerzeit, beide Zeitumstellungen, exakte Cutoffs und den unmittelbar folgenden Zeitpunkt ab. Start- und Endstunde sowie die Cutoff-Uhrzeit sind über `DELIVERY_START_HOUR`, `DELIVERY_END_HOUR` und `DELIVERY_CUTOFF_TIME` konfigurierbar.
+Unit-Tests decken Winterzeit, Sommerzeit, beide Zeitumstellungen, exakte Cutoffs und den unmittelbar folgenden Zeitpunkt ab. Start- und Endstunde sowie die Cutoff-Uhrzeit sind über `DELIVERY_START_HOUR`, `DELIVERY_END_HOUR` und `DELIVERY_CUTOFF_TIME` oder die gleichnamigen Datenbank-Overrides aus dem Admin konfigurierbar. Startseite, Warenkorb und Checkout lesen dieselbe Laufzeitkonfiguration.
 
 ## Tests
 
