@@ -91,7 +91,7 @@ test("completes a card purchase and ignores a duplicate webhook", async ({
 
   const cleanupNonce = await page
     .locator("script#clear-cart-after-payment")
-    .getAttribute("nonce");
+    .evaluate((script: HTMLScriptElement) => script.nonce);
   if (!cleanupNonce) throw new Error("Cart cleanup nonce is missing.");
   expect(returnResponse.headers()["content-security-policy"]).toContain(
     `'nonce-${cleanupNonce}'`,
