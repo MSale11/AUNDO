@@ -6,8 +6,7 @@ import {
 } from "@prisma/client";
 import { calculateCartTotals } from "@/commerce/cart";
 import { getNextDeliveryWindow } from "@/commerce/delivery";
-import { loadDeliveryConfig } from "@/config/delivery";
-import { loadShopConfig } from "@/config/shop";
+import { getRuntimeConfig } from "@/config/runtime";
 import { prisma } from "@/lib/prisma";
 import {
   getAppUrl,
@@ -174,9 +173,10 @@ export async function createCheckout(
   input: CheckoutInput,
 ): Promise<CheckoutResult> {
   const appUrl = getAppUrl();
+  const { shop: config, delivery: deliveryConfig } = await getRuntimeConfig();
   const deliveryWindow = getNextDeliveryWindow(
     new Date(),
-    loadDeliveryConfig(),
+    deliveryConfig,
   );
 
   if (input.tourDate !== deliveryWindow.tourDate) {
@@ -217,7 +217,6 @@ export async function createCheckout(
     };
   }
 
-  const config = loadShopConfig();
   const products = await prisma.product.findMany({
     where: {
       id: { in: input.items.map((item) => item.productId) },

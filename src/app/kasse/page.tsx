@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutForm } from "@/components/checkout-form";
-import { loadDeliveryConfig } from "@/config/delivery";
-import { loadShopConfig } from "@/config/shop";
+import { getRuntimeConfig } from "@/config/runtime";
 import { getNextDeliveryWindow } from "@/commerce/delivery";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +10,11 @@ export const metadata: Metadata = {
   description: "Kundendaten, Lieferfenster und Zahlart bestätigen.",
 };
 
-export default function CheckoutPage() {
-  const shopConfig = loadShopConfig();
+export default async function CheckoutPage() {
+  const { shop: shopConfig, delivery: deliveryConfig } = await getRuntimeConfig();
   const deliveryWindow = getNextDeliveryWindow(
     new Date(),
-    loadDeliveryConfig(),
+    deliveryConfig,
   );
   const cartConfig = {
     minimumOrderValueCents: shopConfig.minimumOrderValueCents,
