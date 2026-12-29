@@ -29,3 +29,7 @@ Die Produktionsplanung bleibt bei Hetzner in Deutschland, mollie und SMTP über 
 ## ADR-007: Dependency-Sicherheit
 
 Die zunächst gewählten Dependency-Versionen wurden nach einem npm-Audit mit bekannten Schwachstellen verworfen. Prisma bleibt mit 6.12.0 auf einer Version ohne die betroffene spätere Config-Abhängigkeit, Vitest verwendet die gepatchte Version 5.1.2. Ein eng begrenztes npm-Override aktualisiert ausschließlich die PostCSS-Abhängigkeit von Next.js auf 8.5.35. Nach der bereinigten Neuinstallation meldet `npm audit --audit-level=high` keine bekannten Schwachstellen.
+
+## ADR-008: Initiale Migration und Datenbankprüfung
+
+Auf den ausdrücklichen Weiter-Auftrag wurde die initiale Migration aus dem freigegebenen Schema generiert und versioniert. Seed-Daten bleiben ausgeschlossen. CI startet ein ephemeres PostgreSQL 16, führt `prisma migrate deploy` aus und gleicht die resultierende Datenbank per Schema-Diff mit `prisma/schema.prisma` ab.

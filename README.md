@@ -6,7 +6,7 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 stellt die Projektgrundlage, die lokale Docker-Umgebung, das freigegebene Datenmodell, Unit-Tests, CI und die Projektdokumentation bereit. Migrationen, Shop-Seiten, Checkout und Admin-Funktionen sind noch nicht umgesetzt.
+Phase 1 stellt die Projektgrundlage, die lokale Docker-Umgebung, das freigegebene Datenmodell mit initialer Migration, Unit-Tests, CI und die Projektdokumentation bereit. Seed-Daten, Shop-Seiten, Checkout und Admin-Funktionen sind noch nicht umgesetzt.
 
 ## Stack
 
@@ -26,7 +26,8 @@ cp .env.example .env
 npm ci
 npm run prisma:generate
 npm run prisma:validate
-docker compose up --build
+docker compose up --build -d
+docker compose exec app npx prisma migrate deploy
 ```
 
 Vor dem Start in `.env` den Platzhalter `change-me` bei `POSTGRES_PASSWORD` und `DATABASE_URL` durch dasselbe lokale Entwicklungspasswort ersetzen. Compose überschreibt den Datenbank-Host für den App-Container automatisch durch den Servicenamen `postgres`.

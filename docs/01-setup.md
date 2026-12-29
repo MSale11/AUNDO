@@ -44,7 +44,8 @@ npm test
 ## Lokale Docker-Umgebung
 
 ```bash
-docker compose up --build
+docker compose up --build -d
+docker compose exec app npx prisma migrate deploy
 docker compose down
 ```
 
@@ -55,7 +56,7 @@ Die Dienste sind über folgende Loopback-Adressen erreichbar:
 
 Der App-Container erhält seine `DATABASE_URL` aus Compose und verwendet den Hostnamen `postgres`. Die `.env`-Datei bleibt für Prozesse auf dem Host maßgeblich.
 
-In Phase 1 sind noch keine Seiten und Migrationen vorhanden. Der Start der Umgebung erzeugt daher noch keine Storefront und keine Datenbanktabellen.
+Die initiale Migration erzeugt die Datenbanktabellen. Da noch keine Shop-Seiten und Seed-Daten vorhanden sind, entsteht dadurch noch keine Storefront mit Inhalten.
 
 ## Tests
 
@@ -75,4 +76,6 @@ Der E2E-Befehl ist erst nach dem Anlegen der ersten Seiten und Tests Bestandteil
 
 ## Datenbankschema
 
-Das Schema liegt in `prisma/schema.prisma`. Nach einer ausdrücklichen Freigabe werden Migrationen mit Prisma Migrate erzeugt und versioniert. In Phase 1 wird kein Migrationsbefehl ausgeführt.
+Das Schema liegt in `prisma/schema.prisma`. Die initiale Migration liegt in `prisma/migrations/20261229155545_init/migration.sql`.
+
+Auf einer leeren lokalen Datenbank werden die versionierten Migrationen mit `npm run prisma:migrate:deploy` angewendet. Weitere Schemaänderungen werden erst nach Freigabe mit `npx prisma migrate dev` erzeugt und versioniert. CI prüft bei jedem Push die Migration und einen anschließenden Schema-Diff gegen ephemeres PostgreSQL.

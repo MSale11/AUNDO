@@ -28,7 +28,9 @@ npm run build
 npm test
 ```
 
-Geschäftslogik erhält Unit-Tests. Der Bestellfluss erhält später einen Playwright-E2E-Test. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Lint, Typecheck, Build und Unit-Tests aus.
+Gegen eine verfügbare lokale PostgreSQL-Datenbank wird zusätzlich `npm run prisma:migrate:deploy` ausgeführt.
+
+Geschäftslogik erhält Unit-Tests. Der Bestellfluss erhält später einen Playwright-E2E-Test. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Migration und Schema-Diff gegen ephemeres PostgreSQL, Lint, Typecheck, Build und Unit-Tests aus.
 
 ## Secrets
 
