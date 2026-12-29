@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { OrderStatus, ConfirmationEmailStatus } from "@prisma/client";
 import { formatMoney } from "@/commerce/money";
 import { ReturnCartCleanup } from "@/components/return-cart-cleanup";
@@ -80,9 +79,12 @@ export default async function CheckoutReturnPage({
     <div className="mx-auto max-w-3xl px-4 py-12">
       {confirmed ? (
         <>
-          <Script id="clear-cart-after-payment" strategy="beforeInteractive">
-            {`window.localStorage.removeItem("sales-fce-cart-v1");`}
-          </Script>
+          <script
+            id="clear-cart-after-payment"
+            dangerouslySetInnerHTML={{
+              __html: `window.localStorage.removeItem("sales-fce-cart-v1");`,
+            }}
+          />
           <ReturnCartCleanup enabled />
         </>
       ) : null}
