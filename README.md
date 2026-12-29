@@ -6,7 +6,7 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Deployment, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
+Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Phase 6 ergänzt das reproduzierbare Deployment-Paket mit Produktions-Images, getrennten Staging-/Production-Services, Caddy, CI/CD, Backup/Restore und Uptime Kuma. Die echte Hetzner-Inbetriebnahme, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
 
 ## Stack
 
@@ -16,8 +16,9 @@ Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migratione
 - Better Auth für den geschlossenen Admin-Login
 - `mollie-api-typescript` und Nodemailer mit austauschbaren Test-Providern
 - Vitest und Playwright
-- Docker Compose für die lokale Entwicklung
-- GitHub Actions für Audit, Migration, Lint, Typecheck, Build, Unit- und E2E-Tests
+- Docker Compose für lokale Entwicklung und getrennte Produktionsumgebungen
+- Caddy für automatisches HTTPS und Uptime Kuma für Monitoring
+- GitHub Actions für Audit, Workflow-Lint, Migration, Typecheck, Build, Unit-, E2E- und Deployment-Tests
 
 ## Schnellstart
 
@@ -40,6 +41,7 @@ Die Ports sind ausschließlich an `127.0.0.1` gebunden. Der Demo-Shop ist unter 
 ## Prüfung
 
 ```bash
+go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -no-color .github/workflows/*.yml
 npm run lint
 npm run typecheck
 npm run build
@@ -83,4 +85,5 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Checkout, Zahlungen und Bestellbestätigung](docs/06-checkout-payments.md)
 - [Admin, Kommissionierung und Abrechnung](docs/07-admin.md)
 - [Recht, Datenschutz und Security](docs/08-recht-datenschutz.md)
+- [Betrieb, Deployment, Backup und Monitoring](docs/09-betrieb.md)
 - [Backlog](docs/backlog.md)

@@ -85,3 +85,11 @@ Die Newsletter-Anmeldung verwendet Double-Opt-in mit 32 Zufallsbytes, ausschlie�
 ## ADR-021: Prozesslokale Rate-Limits mit explizitem Proxy-Vertrauen
 
 Login, Checkout und Newsletter erhalten feste Limits pro Minute; Überschreitungen liefern 429 mit `Retry-After`. Better Auth nutzt seinen atomaren In-Memory-Limiter, Checkout und Newsletter einen eigenen Fixed-Window-Limiter vor JSON- und Fachverarbeitung. Alle verwenden dieselbe Client-IP-Auswertung mit `TRUSTED_PROXIES`, Right-to-left-Prüfung und IPv6-/64-Normalisierung. Die Zähler gelten nur pro Prozess; der MVP bleibt bei einer Anwendungsinstanz und führt kein Redis ein. Produktion darf die App ausschließlich über den konfigurierten Reverse Proxy erreichbar machen.
+
+## ADR-022: Getrennte Single-Instance-Umgebungen hinter Caddy
+
+Phase 6 betreibt Production und Staging mit je genau einer Next.js-Instanz, eigener Migration, PostgreSQL-Datenbank und Upload-Volume. Caddy terminiert HTTPS für beide Domains; App und PostgreSQL erhalten keine öffentlichen Host-Ports. Uptime Kuma bindet seine Admin-Oberfläche ausschließlich an Loopback. Der Next.js-Standalone-Container läuft als nicht privilegierter Benutzer, während der lokale Compose-Build ausdrücklich beim Development-Target bleibt.
+
+## ADR-023: Bestätigte Deployments und nachvollziehbare Restores
+
+Staging deployt erst nach erfolgreichem Gesamt-CI auf `main`; Production erfordert manuellen Workflow, erfolgreichen CI-Nachweis und zwei Bestätigungen im Skript. Releases werden als unveränderliche Git-Archive mit gemeinsamem, außerhalb liegendem Env-Verzeichnis installiert. Vor einem Production-Update mit vorhandener Datenbank erstellt das Skript ein Backup. Fach-Backups enthalten PostgreSQL-Custom-Dumps, Uploads und SHA-256-Summen; Restores verlangen ausdrückliche destruktive Bestätigung und lassen die App zur Kontrolle gestoppt. Demo-Daten werden bei Deployments nicht geseedet.
