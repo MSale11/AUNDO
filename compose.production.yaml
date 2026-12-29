@@ -1,0 +1,196 @@
+services:
+  postgres-production:
+    image: postgres:16-alpine
+    container_name: sales-fce-production-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PRODUCTION_POSTGRES_PASSWORD:?PRODUCTION_POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: sales_fce
+    volumes:
+      - postgres_production_data:/var/lib/postgresql/data
+    networks:
+      - production-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sales_fce"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  migrate-production:
+    build:
+      context: .
+      target: migration
+    env_file:
+      - ${ENV_DIR:?ENV_DIR must be set}/.env.production
+    environment:
+      DATABASE_URL: postgresql://postgres:${PRODUCTION_POSTGRES_PASSWORD:?PRODUCTION_POSTGRES_PASSWORD must be set}@postgres-production:5432/sales_fce?schema=public
+    command: ["sh", "-c", "npx prisma migrate deploy && node prisma/provision-admin.mjs"]
+    depends_on:
+      postgres-production:
+        condition: service_healthy
+    networks:
+      - production-data
+    restart: "no"
+
+  app-production:
+    build:
+      context: .
+      target: production
+    container_name: sales-fce-production-app
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - ${ENV_DIR:?ENV_DIR must be set}/.env.production
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${PRODUCTION_POSTGRES_PASSWORD:?PRODUCTION_POSTGRES_PASSWORD must be set}@postgres-production:5432/sales_fce?schema=public
+      UPLOAD_DIR: /data/uploads
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    volumes:
+      - uploads_production_data:/data/uploads
+    depends_on:
+      migrate-production:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+    networks:
+      - production-data
+      - proxy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  postgres-staging:
+    image: postgres:16-alpine
+    container_name: sales-fce-staging-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_PASSWORD:?STAGING_POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: sales_fce
+    volumes:
+      - postgres_staging_data:/var/lib/postgresql/data
+    networks:
+      - staging-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sales_fce"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  migrate-staging:
+    build:
+      context: .
+      target: migration
+    env_file:
+      - ${ENV_DIR:?ENV_DIR must be set}/.env.staging
+    environment:
+      DATABASE_URL: postgresql://postgres:${STAGING_POSTGRES_PASSWORD:?STAGING_POSTGRES_PASSWORD must be set}@postgres-staging:5432/sales_fce?schema=public
+    command: ["sh", "-c", "npx prisma migrate deploy && node prisma/provision-admin.mjs"]
+    depends_on:
+      postgres-staging:
+        condition: service_healthy
+    networks:
+      - staging-data
+    restart: "no"
+
+  app-staging:
+    build:
+      context: .
+      target: production
+    container_name: sales-fce-staging-app
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - ${ENV_DIR:?ENV_DIR must be set}/.env.staging
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${STAGING_POSTGRES_PASSWORD:?STAGING_POSTGRES_PASSWORD must be set}@postgres-staging:5432/sales_fce?schema=public
+      UPLOAD_DIR: /data/uploads
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    volumes:
+      - uploads_staging_data:/data/uploads
+    depends_on:
+      migrate-staging:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+    networks:
+      - staging-data
+      - proxy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: sales-fce-caddy
+    restart: unless-stopped
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL must be set}
+      PRODUCTION_DOMAIN: ${PRODUCTION_DOMAIN:-sales-fce.de}
+      STAGING_DOMAIN: ${STAGING_DOMAIN:-staging.sales-fce.de}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      proxy:
+        ipv4_address: ${CADDY_IP:-10.23.240.2}
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: sales-fce-uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks:
+      - monitoring
+
+networks:
+  production-data:
+    internal: true
+  staging-data:
+    internal: true
+  proxy:
+    name: sales-fce-proxy
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-10.23.240.0/24}
+  monitoring:
+    name: sales-fce-monitoring
+
+volumes:
+  postgres_production_data:
+    name: sales-fce-production-postgres
+  uploads_production_data:
+    name: sales-fce-production-uploads
+  postgres_staging_data:
+    name: sales-fce-staging-postgres
+  uploads_staging_data:
+    name: sales-fce-staging-uploads
+  caddy_data:
+    name: sales-fce-caddy-data
+  caddy_config:
+    name: sales-fce-caddy-config
+  uptime_kuma_data:
+    name: sales-fce-uptime-kuma

@@ -1,0 +1,19 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$PRODUCTION_DOMAIN:sales-fce.de} {
+	encode zstd gzip
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy app-production:3000
+}
+
+{$STAGING_DOMAIN:staging.sales-fce.de} {
+	encode zstd gzip
+	request_body {
+		max_size 6MB
+	}
+	reverse_proxy app-staging:3000
+}
