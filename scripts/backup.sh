@@ -42,7 +42,7 @@ for environment in "${environments[@]}"; do
   mkdir -p "$current_destination"
 
   compose exec -T "postgres-$environment" pg_dump -U postgres -d sales_fce -Fc > "$current_destination/database.dump"
-  docker run --rm -v "sales-fce-$environment-uploads:/uploads:ro" -v "$current_destination:/backup" postgres:16-alpine tar -C /uploads -czf /backup/uploads.tar.gz .
+  docker run --rm --user "$(id -u):$(id -g)" -v "sales-fce-$environment-uploads:/uploads:ro" -v "$current_destination:/backup" postgres:16-alpine tar -C /uploads -czf /backup/uploads.tar.gz .
   (cd "$current_destination" && sha256sum database.dump uploads.tar.gz > SHA256SUMS)
   chmod 600 "$current_destination/database.dump" "$current_destination/uploads.tar.gz" "$current_destination/SHA256SUMS"
 
