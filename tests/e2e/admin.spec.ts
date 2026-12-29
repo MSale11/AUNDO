@@ -139,11 +139,16 @@ test("manages catalog, picking lists and paid-only monthly billing", async ({ pa
   await page.goto("/admin/produkte");
   let productRow = page.locator("tbody tr", { hasText: productName });
   await productRow.getByRole("button", { name: "Deaktivieren", exact: true }).click();
-  await expect(productRow).toContainText("Inaktiv");
-  expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).isActive).toBe(false);
+  await expect(productRow.locator("td").nth(4)).toHaveText("Inaktiv");
+  await expect.poll(async () =>
+    (await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).isActive,
+  ).toBe(false);
   productRow = page.locator("tbody tr", { hasText: productName });
   await productRow.getByRole("button", { name: "Aktivieren", exact: true }).click();
-  await expect(productRow).toContainText("Aktiv");
+  await expect(productRow.locator("td").nth(4)).toHaveText("Aktiv");
+  await expect.poll(async () =>
+    (await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).isActive,
+  ).toBe(true);
 
   await addProduct(page, merchantSlug, productName, 3);
   await page.goto("/kasse");
@@ -207,7 +212,7 @@ test("manages catalog, picking lists and paid-only monthly billing", async ({ pa
   await expect(page.locator("tbody tr", { hasText: productName }).first()).toContainText("6");
   await expect(page.locator("article")).toContainText(paidOrder.orderNumber);
   await expect(page.locator("article")).toContainText(acceptedOrder.orderNumber);
-  const pickingResponse = await request.get(`/admin/bestellungen/${paidOrder.tourdayId}/${merchant.id}/csv`);
+  const pickingResponse = await page.request.get(`/admin/bestellungen/${paidOrder.tourdayId}/${merchant.id}/csv`);
   expect(pickingResponse.status()).toBe(200);
   const pickingCsv = await pickingResponse.text();
   expect(pickingCsv).toContain(paidOrder.orderNumber);
@@ -219,18 +224,24 @@ test("manages catalog, picking lists and paid-only monthly billing", async ({ pa
   await page.getByLabel("Händler", { exact: true }).selectOption(merchant.id);
   await page.getByLabel("Abrechnungsmonat", { exact: true }).fill(billingMonth);
   await page.getByRole("button", { name: "Vorschau", exact: true }).click();
-  await expect(page.locator("section")).toContainText("1 bezahlte Bestellungen");
-  await expect(page.locator("section")).toContainText("33,00 €");
-  await expect(page.locator("section")).toContainText("15,00 %");
-  await expect(page.locator("section")).toContainText("4,95 €");
-  await expect(page.locator("section")).toContainText("28,05 €");
+  const billingPreview = page.getByTestId("billing-preview");
+  await expect(billingPreview).toContainText("1 bezahlte Bestellungen");
+  await expect(billingPreview).toContainText("33,00 €");
+  await expect(billingPreview).toContainText("15,00 %");
+  await expect(billingPreview).toContainText("4,95 €");
+  await expect(billingPreview).toContainText("28,05 €");
 
-  const billingResponse = await request.get(`/admin/abrechnung/csv?merchantId=${merchant.id}&month=${billingMonth}`);
+  const billingResponse = await page.request.get(`/admin/abrechnung/csv?merchantId=${merchant.id}&month=${billingMonth}`);
   expect(billingResponse.status()).toBe(200);
   const billingCsv = await billingResponse.text();
   expect(billingCsv).toContain(`"${merchantName}";"${billingMonth}";"1";"33,00";"15,00";"4,95";"28,05"`);
   const storedBilling = await prisma.merchantBilling.findUniqueOrThrow({
-    where: { merchantId_month: { merchantId: merchant.id, month: tourday.deliveryDate } },
+    where: {
+      merchantId_month: {
+        merchantId: merchant.id,
+        month: new Date(`${billingMonth}-01T00:00:00.000Z`),
+      },
+    },
   });
   expect(storedBilling.status).toBe(BillingStatus.DRAFT);
   expect(storedBilling.revenueCents).toBe(3300);
@@ -240,6 +251,6 @@ test("manages catalog, picking lists and paid-only monthly billing", async ({ pa
     where: { id: storedBilling.id },
     data: { status: BillingStatus.FINALIZED },
   });
-  const finalizedResponse = await request.get(`/admin/abrechnung/csv?merchantId=${merchant.id}&month=${billingMonth}`);
+  const finalizedResponse = await page.request.get(`/admin/abrechnung/csv?merchantId=${merchant.id}&month=${billingMonth}`);
   expect(finalizedResponse.status()).toBe(409);
 });
