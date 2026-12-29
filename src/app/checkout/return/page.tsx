@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import { OrderStatus, ConfirmationEmailStatus } from "@prisma/client";
 import { formatMoney } from "@/commerce/money";
+import { ReturnCartCleanup } from "@/components/return-cart-cleanup";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -78,9 +79,12 @@ export default async function CheckoutReturnPage({
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       {confirmed ? (
-        <Script id="clear-cart-after-payment" strategy="beforeInteractive">
-          {`window.localStorage.removeItem("sales-fce-cart-v1");`}
-        </Script>
+        <>
+          <Script id="clear-cart-after-payment" strategy="beforeInteractive">
+            {`window.localStorage.removeItem("sales-fce-cart-v1");`}
+          </Script>
+          <ReturnCartCleanup enabled />
+        </>
       ) : null}
       <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-green-800">

@@ -38,13 +38,13 @@ export function AdminProductForm({
       <input type="hidden" name="imageUrl" value={product?.imageUrl ?? ""} />
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Händler
-          <select name="merchantId" required defaultValue={product?.merchantId ?? merchants[0]?.id ?? ""} className={inputClass}>
+          <select name="merchantId" aria-label="Händler" required defaultValue={product?.merchantId ?? merchants[0]?.id ?? ""} className={inputClass}>
             <option value="" disabled>Händler auswählen</option>
             {merchants.map((merchant) => <option key={merchant.id} value={merchant.id}>{merchant.name}</option>)}
           </select>
         </label>
         <label className="text-sm font-medium">Kategorie
-          <select name="categoryId" defaultValue={product?.categoryId ?? ""} className={inputClass}>
+          <select name="categoryId" aria-label="Kategorie" defaultValue={product?.categoryId ?? ""} className={inputClass}>
             <option value="">Keine Kategorie</option>
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
           </select>

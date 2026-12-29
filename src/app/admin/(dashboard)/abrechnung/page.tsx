@@ -58,7 +58,7 @@ export default async function AdminBillingPage({
       </section>
       <form method="get" className="mt-6 grid items-end gap-4 rounded-2xl border border-stone-200 bg-white p-6 sm:grid-cols-[1fr_14rem_auto]">
         <label className="text-sm font-medium">Händler
-          <select name="merchantId" required defaultValue={merchantId ?? ""} className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2">
+          <select name="merchantId" aria-label="Händler" required defaultValue={merchantId ?? ""} className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2">
             <option value="" disabled>Händler auswählen</option>
             {merchants.map((merchant) => <option key={merchant.id} value={merchant.id}>{merchant.name}</option>)}
           </select>

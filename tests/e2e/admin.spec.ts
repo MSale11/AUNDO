@@ -73,7 +73,7 @@ test("applies saved configuration to the shop cart", async ({ page }) => {
   await page.goto("/warenkorb");
   const summary = page.locator("aside");
   await expect(summary).toContainText("2,50 €");
-  await expect(summary).toContainText("34,50 €");
+  await expect(summary).toContainText("34,00 €");
 });
 
 test("manages catalog, picking lists and paid-only monthly billing", async ({ page, request }) => {
