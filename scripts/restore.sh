@@ -45,7 +45,7 @@ compose up -d "postgres-$environment"
 wait_for_health "sales-fce-$environment-postgres" "postgres-$environment" 60
 
 compose exec -T "postgres-$environment" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c "DROP DATABASE IF EXISTS $database_name WITH (FORCE);" -c "CREATE DATABASE $database_name;"
-compose exec -T "postgres-$environment" pg_restore -U postgres -d "$database_name" --no-owner --exit-on-error - < "$backup_directory/database.dump"
+compose exec -T "postgres-$environment" pg_restore -U postgres -d "$database_name" --no-owner --exit-on-error < "$backup_directory/database.dump"
 
 docker volume create "$uploads_volume" > /dev/null
 docker run --rm -v "$uploads_volume:/restore" -v "$backup_directory:/backup:ro" -e ARCHIVE=/backup/uploads.tar.gz postgres:16-alpine sh -c 'rm -rf /tmp/restore-new && mkdir /tmp/restore-new && tar -xzf "$ARCHIVE" -C /tmp/restore-new && find /restore -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + && cp -a /tmp/restore-new/. /restore/'
