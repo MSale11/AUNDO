@@ -86,7 +86,7 @@ HSTS wird erst mit dauerhaft korrektem HTTPS produktiv wirksam. Eine Aufnahme in
 | `POST /api/checkout` | 30 Anfragen / 60 Sekunden | Eigener Fixed-Window-Limiter vor JSON-Parsing, Preisberechnung und Zahlungsarbeit |
 | `POST /api/newsletter` | 5 Anfragen / 60 Sekunden | Eigener Fixed-Window-Limiter vor JSON-Parsing, Datenbankzugriff und E-Mail-Versand |
 
-Überschreitungen antworten mit HTTP 429 und `Retry-After` in Sekunden. Checkout und Newsletter liefern zusätzlich den Code `RATE_LIMITED`; den Fehlerbody des Logins bestimmt Better Auth. Die eigenen Limits verwenden einen injizierbaren, prozesslokalen Fixed-Window-Store mit Bereinigung abgelaufener Einträge. Better Auth verwendet ebenfalls Speicher im Prozess.
+Überschreitungen antworten mit HTTP 429 und `Retry-After` in Sekunden. Die Auth-Route übernimmt dazu den von Better Auth gelieferten `X-Retry-After`-Wert in den Standardheader. Checkout und Newsletter liefern zusätzlich den Code `RATE_LIMITED`; den Fehlerbody des Logins bestimmt Better Auth. Die eigenen Limits verwenden einen injizierbaren, prozesslokalen Fixed-Window-Store mit Bereinigung abgelaufener Einträge. Better Auth verwendet ebenfalls Speicher im Prozess.
 
 **Grenze:** Die Zähler gelten nur pro Anwendungsprozess. Ein Neustart setzt sie zurück; mehrere Instanzen teilen sie nicht. Der MVP betreibt deshalb genau eine Anwendungsinstanz. Eine verteilte Begrenzung erfordert eine spätere ausdrückliche Architekturentscheidung; Redis wird nicht stillschweigend eingeführt.
 
