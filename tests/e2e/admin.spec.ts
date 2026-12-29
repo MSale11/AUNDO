@@ -60,14 +60,25 @@ test("protects admin pages and export routes", async ({ page, request }) => {
 
   const response = await request.get("/admin/abrechnung/csv?merchantId=missing&month=2027-01");
   expect(response.status()).toBe(403);
+  const signUp = await request.post("/api/auth/sign-up/email", {
+    data: {
+      name: "Unerlaubt",
+      email: "unerlaubt@example.invalid",
+      password: "not-allowed-password",
+    },
+  });
+  expect(signUp.status()).toBe(400);
 });
 
 test("applies saved configuration to the shop cart", async ({ page }) => {
   await login(page);
   await page.goto("/admin/einstellungen");
   await page.getByLabel("Liefergebühr in €", { exact: true }).fill("2.50");
+  await page.getByLabel("Bestell-Cutoff (Europe/Berlin)", { exact: true }).fill("22:45");
   await page.getByRole("button", { name: "Einstellungen speichern", exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/einstellungen\?saved=1$/);
+  await page.goto("/");
+  await expect(page.locator("main")).toContainText("22:45 Uhr");
 
   await addProduct(page, "backstube-am-urban", "Bauernbrot", 7);
   await page.goto("/warenkorb");

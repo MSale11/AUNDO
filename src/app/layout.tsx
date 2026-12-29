@@ -31,7 +31,7 @@ export default function RootLayout({
           </main>
           <footer className="mt-12 border-t border-stone-200 bg-white">
             <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-600">
-              <p>Sale’s FCE · Lieferung gebündelt am Dienstag und Freitag, 12–20 Uhr.</p>
+              <p>Sale’s FCE · Lieferung gebündelt am Dienstag und Freitag.</p>
               <p className="mt-1">Demo-Shop mit Beispieldaten · noch kein produktiver Verkauf.</p>
             </div>
           </footer>

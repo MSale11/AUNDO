@@ -24,7 +24,13 @@ export type MerchantFormValues = {
 const initialState: AdminActionState = { error: null };
 const inputClass = "mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700";
 
-export function AdminMerchantForm({ merchant }: { merchant?: MerchantFormValues }) {
+export function AdminMerchantForm({
+  merchant,
+  defaultCommissionPercent = "15",
+}: {
+  merchant?: MerchantFormValues;
+  defaultCommissionPercent?: string;
+}) {
   const [state, formAction, pending] = useActionState(saveMerchant, initialState);
 
   return (
@@ -69,7 +75,7 @@ export function AdminMerchantForm({ merchant }: { merchant?: MerchantFormValues 
             <input type="date" name="partnerSince" required defaultValue={merchant?.partnerSince} className={inputClass} />
           </label>
           <label className="text-sm font-medium">Provisionssatz in %
-            <input type="number" name="commissionPercent" required min={0} max={100} step="0.01" defaultValue={merchant?.commissionPercent ?? "15"} className={inputClass} />
+            <input type="number" name="commissionPercent" required min={0} max={100} step="0.01" defaultValue={merchant?.commissionPercent ?? defaultCommissionPercent} className={inputClass} />
           </label>
           <label className="text-sm font-medium">Start der 0-%-Testphase
             <input type="date" name="commissionTestStart" defaultValue={merchant?.commissionTestStart} className={inputClass} />
