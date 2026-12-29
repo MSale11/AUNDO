@@ -1,8 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { BillingStatus, OrderStatus, PrismaClient } from "@prisma/client";
 import { expect, test, type Page } from "@playwright/test";
+import { allowNecessaryConsent } from "./helpers";
 
 const prisma = new PrismaClient();
+
+test.beforeEach(async ({ page }) => {
+  await allowNecessaryConsent(page);
+});
 const adminEmail = process.env.ADMIN_EMAIL || "ci-admin@example.invalid";
 const adminPassword = process.env.ADMIN_PASSWORD || "ci-admin-password-2026";
 const configDefaults = {

@@ -5,8 +5,13 @@ import {
   PrismaClient,
 } from "@prisma/client";
 import { expect, test, type Page } from "@playwright/test";
+import { allowNecessaryConsent } from "./helpers";
 
 const prisma = new PrismaClient();
+
+test.beforeEach(async ({ page }) => {
+  await allowNecessaryConsent(page);
+});
 
 test.afterAll(async () => {
   await prisma.$disconnect();

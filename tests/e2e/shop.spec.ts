@@ -1,4 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { allowNecessaryConsent } from "./helpers";
+
+test.beforeEach(async ({ page }) => {
+  await allowNecessaryConsent(page);
+});
 
 test("shows the landing page and merchant assortment", async ({ page }) => {
   await page.goto("/");
