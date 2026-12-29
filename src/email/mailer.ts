@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
+import { appendFile, mkdir } from "node:fs/promises";
+import path from "node:path";
 import nodemailer, { type Transporter } from "nodemailer";
 import {
   areMockServicesEnabled,
   getMailTransportName,
 } from "@/payments/config";
-import type { ConfirmationMessage } from "./message";
+import type { ConfirmationMessage, EmailMessage } from "./message";
 
 const globalForMailer = globalThis as unknown as {
   transporter: Transporter | undefined;
@@ -45,8 +47,25 @@ function getTransporter(): Transporter {
   return globalForMailer.transporter;
 }
 
-export async function deliverConfirmationMessage(
-  message: ConfirmationMessage,
+async function recordMockMessage(
+  message: EmailMessage,
+  messageId: string,
+): Promise<void> {
+  const outbox = process.env.MOCK_MAIL_OUTBOX_PATH;
+
+  if (!outbox) return;
+
+  const filename = path.resolve(outbox);
+  await mkdir(path.dirname(filename), { recursive: true });
+  await appendFile(
+    filename,
+    `${JSON.stringify({ messageId, ...message })}\n`,
+    { encoding: "utf8", mode: 0o600 },
+  );
+}
+
+export async function deliverEmailMessage(
+  message: EmailMessage,
 ): Promise<string> {
   const transport = getMailTransportName();
 
@@ -55,7 +74,9 @@ export async function deliverConfirmationMessage(
       throw new Error("Mock mail transport is disabled.");
     }
 
-    return `mock-${randomUUID()}`;
+    const messageId = `mock-${randomUUID()}`;
+    await recordMockMessage(message, messageId);
+    return messageId;
   }
 
   const result = await getTransporter().sendMail({
@@ -66,4 +87,10 @@ export async function deliverConfirmationMessage(
   });
 
   return result.messageId;
+}
+
+export async function deliverConfirmationMessage(
+  message: ConfirmationMessage,
+): Promise<string> {
+  return deliverEmailMessage(message);
 }

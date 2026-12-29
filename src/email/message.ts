@@ -5,10 +5,13 @@ export type OrderConfirmationDetails = Prisma.OrderGetPayload<{
   include: { items: true; tourday: true };
 }>;
 
-export type ConfirmationMessage = {
+export type EmailMessage = {
   to: string;
   subject: string;
   text: string;
+};
+
+export type ConfirmationMessage = EmailMessage & {
   orderNumber: string;
 };
 

@@ -43,6 +43,7 @@ export default async function RootLayout({
                 <Link href="/impressum" className="font-semibold text-green-900 underline">Impressum</Link>
                 <Link href="/datenschutz" className="font-semibold text-green-900 underline">Datenschutz</Link>
                 <Link href="/agb" className="font-semibold text-green-900 underline">AGB</Link>
+                <Link href="/newsletter" className="font-semibold text-green-900 underline">Newsletter</Link>
               </nav>
             </div>
           </footer>
