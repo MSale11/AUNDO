@@ -4,13 +4,13 @@ import { useEffect } from "react";
 import { useCart } from "@/cart/cart-context";
 
 export function ReturnCartCleanup({ enabled }: { enabled: boolean }) {
-  const { clearCart } = useCart();
+  const { clearCart, hydrated } = useCart();
 
   useEffect(() => {
-    if (enabled) {
+    if (enabled && hydrated) {
       clearCart();
     }
-  }, [clearCart, enabled]);
+  }, [clearCart, enabled, hydrated]);
 
   return null;
 }
