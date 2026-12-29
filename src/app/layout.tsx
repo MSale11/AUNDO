@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { connection } from "next/server";
 import { CartProvider } from "@/cart/cart-context";
 import { ConsentBanner } from "@/components/consent-banner";
 import { Header } from "@/components/header";
@@ -14,9 +15,11 @@ export const metadata: Metadata = {
   description: "Regionaler Marktplatz und Lieferdienst für Freyung-Grafenau.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
+  await connection();
+
   return (
     <html lang="de">
       <body className="bg-stone-50 text-stone-900 antialiased">
