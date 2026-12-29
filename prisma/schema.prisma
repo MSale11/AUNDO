@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  ACCEPTED
+  PAYMENT_FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum TourdayStatus {
+  PLANNED
+  OPEN
+  CLOSED
+  DELIVERED
+  CANCELLED
+}
+
+enum BillingStatus {
+  DRAFT
+  FINALIZED
+  PAID
+}
+
+enum NewsletterStatus {
+  PENDING
+  CONFIRMED
+  UNSUBSCRIBED
+}
+
+model Merchant {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  story               String?   @db.Text
+  photoUrl            String?
+  email               String?
+  phone               String?
+  street              String?
+  postalCode          String?
+  city                String?
+  country             String    @default("DE")
+  isFoundingPartner   Boolean   @default(false)
+  isActive            Boolean   @default(true)
+  partnerSince        DateTime  @db.Date
+  commissionPercent   Decimal   @db.Decimal(5, 2)
+  commissionTestStart DateTime? @db.Date
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  products   Product[]
+  orderItems OrderItem[]
+  billings   MerchantBilling[]
+
+  @@index([isActive])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?  @db.Text
+  parentId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryHierarchy")
+  products Product[]
+
+  @@index([parentId])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  merchantId  String
+  categoryId  String?
+  slug        String
+  name        String
+  description String?  @db.Text
+  priceCents  Int
+  unit        String   @default("Stück")
+  imageUrl    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  merchant   Merchant    @relation(fields: [merchantId], references: [id], onDelete: Restrict)
+  category   Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  orderItems OrderItem[]
+
+  @@unique([merchantId, slug])
+  @@index([categoryId])
+  @@index([merchantId, isActive])
+}
+
+model Customer {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  firstName  String
+  lastName   String
+  phone      String?
+  street     String
+  postalCode String
+  city       String
+  country    String   @default("DE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Tourday {
+  id            String        @id @default(cuid())
+  deliveryDate  DateTime      @unique @db.Date
+  cutoffAt      DateTime
+  deliveryStart DateTime
+  deliveryEnd   DateTime
+  status        TourdayStatus @default(PLANNED)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  orders Order[]
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  customerId  String
+  tourdayId   String
+  status      OrderStatus @default(PENDING_PAYMENT)
+
+  subtotalCents    Int
+  deliveryFeeCents Int
+  totalCents       Int
+  currency         String @default("EUR")
+
+  customerName String
+  email        String
+  phone        String?
+  street       String
+  postalCode   String
+  city         String
+  country      String  @default("DE")
+
+  paymentProvider  String?
+  paymentMethod    String?
+  paymentReference String?   @unique
+  paidAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  customer Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  tourday  Tourday     @relation(fields: [tourdayId], references: [id], onDelete: Restrict)
+  items    OrderItem[]
+
+  @@index([customerId])
+  @@index([tourdayId, status])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  merchantId     String
+  productId      String?
+  productName    String
+  unit           String
+  unitPriceCents Int
+  quantity       Int
+  totalCents     Int
+
+  order    Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  merchant Merchant @relation(fields: [merchantId], references: [id], onDelete: Restrict)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([merchantId, orderId])
+}
+
+model MerchantBilling {
+  id                String        @id @default(cuid())
+  merchantId        String
+  month             DateTime      @db.Date
+  revenueCents      Int
+  commissionPercent Decimal       @db.Decimal(5, 2)
+  commissionCents   Int
+  payoutCents       Int
+  dueDate           DateTime?     @db.Date
+  status            BillingStatus @default(DRAFT)
+  exportedAt        DateTime?
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  merchant Merchant @relation(fields: [merchantId], references: [id], onDelete: Restrict)
+
+  @@unique([merchantId, month])
+}
+
+model Config {
+  key         String   @id
+  value       Json
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsletterSubscriber {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  status         NewsletterStatus @default(PENDING)
+  tokenHash      String?          @unique
+  tokenExpiresAt DateTime?
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
