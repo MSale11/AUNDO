@@ -1,3 +1,5 @@
+name: sales-fce
+
 services:
   postgres-production:
     image: postgres:16-alpine
