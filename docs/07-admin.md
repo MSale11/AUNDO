@@ -29,7 +29,7 @@ Die Standardprovision ist der Vorgabewert für neu angelegte Händler. Bestehend
 
 Uploads akzeptieren höchstens 5 MiB und ausschließlich JPEG, PNG oder WebP mit passender Dateisignatur. Der Server vergibt einen UUID-Dateinamen. Standardmäßig liegt die Datei unter `.data/uploads` und wird über `/uploads/[filename]` mit `nosniff` ausgeliefert; `UPLOAD_DIR` kann den Speicherort ändern. `.data` ist von Git und Docker-Images ausgeschlossen.
 
-Für den Produktivbetrieb muss `UPLOAD_DIR` auf einem persistenten Volume liegen und in die Backup-/Restore-Strategie einbezogen werden. Die Server-Action-Grenze beträgt 6 MB, damit eine 5-MiB-Datei einschließlich Formular-Overhead übertragen werden kann.
+Für den Produktivbetrieb setzt `compose.production.yaml` `UPLOAD_DIR=/data/uploads` auf einem benannten Volume je Umgebung; Backup und Restore sind in [Betrieb, Deployment, Backup und Monitoring](09-betrieb.md) dokumentiert. Die Server-Action-Grenze und Caddy erlauben 6 MB, damit eine 5-MiB-Datei einschließlich Formular-Overhead übertragen werden kann.
 
 ## Kommissionierlisten
 

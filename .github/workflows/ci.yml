@@ -40,6 +40,11 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -no-color .github/workflows/*.yml
+      - run: shellcheck -x -P scripts scripts/*.sh
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -63,3 +68,127 @@ jobs:
           name: playwright-test-results
           path: test-results/
           retention-days: 7
+
+  deployment:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ENV_DIR: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create isolated deployment environment
+        run: |
+          cat > .env.deploy <<'EOF'
+          PRODUCTION_POSTGRES_PASSWORD=ci-production-password-2026
+          STAGING_POSTGRES_PASSWORD=ci-staging-password-2026
+          PRODUCTION_DOMAIN=sales-fce.de
+          STAGING_DOMAIN=staging.sales-fce.de
+          ACME_EMAIL=ci-admin@example.invalid
+          PROXY_SUBNET=10.23.240.0/24
+          CADDY_IP=10.23.240.2
+          EOF
+          for environment in production staging; do
+            cat > ".env.$environment" <<'EOF'
+          APP_URL=http://127.0.0.1:3000
+          TRUSTED_PROXIES=10.23.240.2
+          BETTER_AUTH_SECRET=ci-only-better-auth-secret-with-32-characters
+          ADMIN_EMAIL=ci-admin@example.invalid
+          ADMIN_PASSWORD=ci-admin-password-2026
+          ADMIN_NAME=CI Admin
+          UPLOAD_DIR=/data/uploads
+          PAYMENT_PROVIDER=mock
+          ALLOW_MOCK_SERVICES=true
+          MOLLIE_API_KEY=ci-only-key
+          MOLLIE_WEBHOOK_SECRET=ci-only-webhook-secret
+          MAIL_TRANSPORT=mock
+          MOCK_MAIL_OUTBOX_PATH=/tmp/sales-fce-deployment-mail.jsonl
+          SMTP_HOST=smtp.mailbox.org
+          SMTP_PORT=587
+          SMTP_SECURE=false
+          SMTP_REQUIRE_TLS=true
+          SMTP_USER=ci@example.invalid
+          SMTP_PASSWORD=ci-only-smtp-password
+          MAIL_FROM=ci@example.invalid
+          SHOP_MINIMUM_ORDER_VALUE_CENTS=3000
+          SHOP_DELIVERY_FEE_CENTS=499
+          SHOP_FREE_DELIVERY_FROM_CENTS=8000
+          SHOP_CURRENCY=EUR
+          COMMISSION_STANDARD_PERCENT=15
+          COMMISSION_MINIMUM_PERCENT=12
+          COMMISSION_LOYALTY_DISCOUNT_PER_FULL_YEAR=1
+          DELIVERY_START_HOUR=12
+          DELIVERY_END_HOUR=20
+          DELIVERY_CUTOFF_TIME=23:59
+          EOF
+          done
+          chmod 600 .env.deploy .env.production .env.staging
+      - name: Validate Compose Caddy and deployment guards
+        env:
+          ENV_DIR: ${{ github.workspace }}
+        run: |
+          docker compose --env-file .env.deploy -f compose.production.yaml config --quiet
+          for script in scripts/*.sh; do bash -n "$script"; done
+          if ./scripts/deploy.sh production > /tmp/sales-fce-deploy-guard.log 2>&1; then
+            printf 'Production deploy guard unexpectedly passed.\n' >&2
+            exit 1
+          fi
+          grep -q CONFIRM_DEPLOY=production /tmp/sales-fce-deploy-guard.log
+          docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -e ACME_EMAIL=ci-admin@example.invalid -e PRODUCTION_DOMAIN=sales-fce.de -e STAGING_DOMAIN=staging.sales-fce.de caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Start staging with the production image
+        env:
+          ENV_DIR: ${{ github.workspace }}
+        run: |
+          docker compose --env-file .env.deploy -f compose.production.yaml up -d --build app-staging
+          status=""
+          for _ in {1..60}; do
+            status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' sales-fce-staging-app 2>/dev/null || true)"
+            if [[ "$status" == healthy ]]; then break; fi
+            if [[ "$status" == exited || "$status" == dead ]]; then
+              docker compose --env-file .env.deploy -f compose.production.yaml logs --no-color --tail=100 app-staging
+              exit 1
+            fi
+            sleep 2
+          done
+          if [[ "$status" != healthy ]]; then
+            docker compose --env-file .env.deploy -f compose.production.yaml logs --no-color --tail=100 app-staging
+            exit 1
+          fi
+          docker compose --env-file .env.deploy -f compose.production.yaml exec -T app-staging node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      - name: Verify migration and admin without demo data
+        run: |
+          admin_count="$(docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce -tAc "SELECT count(*) FROM \"user\" WHERE role = 'admin';")"
+          merchant_count="$(docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce -tAc 'SELECT count(*) FROM "Merchant";')"
+          test "$admin_count" = 1
+          test "$merchant_count" = 0
+      - name: Verify backup retention and restore
+        env:
+          ENV_DIR: ${{ github.workspace }}
+          BACKUP_DIR: /tmp/sales-fce-deployment-backups
+          BACKUP_RETENTION_DAYS: 14
+        run: |
+          rm -rf "$BACKUP_DIR"
+          docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce -v ON_ERROR_STOP=1 -c 'CREATE TABLE restore_marker (value text);' -c "INSERT INTO restore_marker VALUES ('restored');"
+          docker run --rm -v sales-fce-staging-uploads:/uploads postgres:16-alpine sh -c "printf restored > /uploads/marker.txt"
+          old_backup="$BACKUP_DIR/staging/20000101T000000Z"
+          mkdir -p "$old_backup"
+          touch -d '20 days ago' "$old_backup"
+          ./scripts/backup.sh staging
+          test ! -e "$old_backup"
+          backup_dir="$(find "$BACKUP_DIR/staging" -mindepth 1 -maxdepth 1 -type d -name '????????T??????Z' | head -n 1)"
+          test -n "$backup_dir"
+          docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce -c 'DROP TABLE restore_marker;'
+          docker run --rm -v sales-fce-staging-uploads:/uploads postgres:16-alpine rm -f /uploads/marker.txt
+          CONFIRM_RESTORE=staging RESTORE_ALLOW_DESTRUCTIVE=true RESTORE_DATABASE_NAME=sales_fce_restore RESTORE_UPLOADS_VOLUME=sales-fce-staging-uploads-restore ./scripts/restore.sh staging "$backup_dir"
+          restored_value="$(docker compose --env-file .env.deploy -f compose.production.yaml exec -T postgres-staging psql -U postgres -d sales_fce_restore -tAc 'SELECT value FROM restore_marker;')"
+          test "$restored_value" = restored
+          restored_file="$(docker run --rm -v sales-fce-staging-uploads-restore:/restore postgres:16-alpine cat /restore/marker.txt)"
+          test "$restored_file" = restored
+      - name: Clean up deployment containers and volumes
+        if: always()
+        run: |
+          if [[ -f .env.deploy ]]; then
+            docker compose --env-file .env.deploy -f compose.production.yaml down --volumes --remove-orphans || true
+          fi
+          docker volume rm -f sales-fce-staging-uploads-restore || true
+          rm -rf /tmp/sales-fce-deployment-backups /tmp/sales-fce-deployment-mail.jsonl /tmp/sales-fce-deploy-guard.log

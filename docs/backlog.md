@@ -18,5 +18,6 @@ Neue Ideen werden hier gesammelt und erst nach ausdrücklicher Freigabe implemen
 - Steuerlich prüffähige Belegdaten sowie Korrekturen und nachträgliche Erstattungen bereits exportierter Abrechnungsmonate.
 - Anwaltliche Vervollständigung und Prüfung von Impressum, Datenschutz, AGB und Widerruf einschließlich aller Platzhalter, Speicherfristen und Steuerangaben.
 - Newsletter-Abmeldelink, Versandprozess und Protokollierung vor dem ersten echten Newsletter; Consent-Nachweis vor dem Einsatz optionaler Dienste.
-- Produktionsproxy und `TRUSTED_PROXIES` in Phase 6 festlegen; die App ausschließlich über Caddy erreichbar machen und die Single-Instance-Grenze der Rate-Limits prüfen.
+- Echte Hetzner-Inbetriebnahme mit DNS, TLS, Proxy-IP, Single-Instance-Prüfung, Monitoring-Benachrichtigung und Restore auf dem Zielsystem.
+- Verschlüsselte externe Backup-Kopie einschließlich Rückübertragungs-Test; serverlokale Backups allein reichen nicht für einen Totalverlust.
 - Umgang mit gewichteten Produkten und möglichen Mengennachkommastellen.

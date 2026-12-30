@@ -111,5 +111,5 @@ Für Produktion muss `TRUSTED_PROXIES` auf die tatsächliche Caddy-/Reverse-Prox
 - Speicherfristen, Löschkonzept, Betroffenenprozess und erforderlichen Auftragsverarbeitungsverträge dokumentieren.
 - Newsletter-Abmeldung und echten Versandprozess ergänzen und testen; Consent-Nachweis prüfen, sobald optionale Dienste hinzukommen.
 - Echten mailbox.org-Versand und Mollie-Testmode einschließlich Webhook separat abnehmen.
-- Produktionsproxy, `TRUSTED_PROXIES`, ausschließlichen App-Zugriff über Caddy und die Single-Instance-Grenze der Rate-Limits in Phase 6 verifizieren.
-- Backup-/Restore-Konzept und Monitoring in Phase 6 sowie die vollständige Launch-Checkliste in Phase 7 abschließen.
+- Produktionsproxy, `TRUSTED_PROXIES`, ausschließlichen App-Zugriff über Caddy und die Single-Instance-Grenze der Rate-Limits anhand von `docs/09-betrieb.md` auf dem Zielsystem verifizieren.
+- Das in Phase 6 vorbereitete Backup-/Restore-Konzept und Monitoring real abnehmen, eine externe Backup-Kopie einrichten sowie die vollständige Launch-Checkliste in Phase 7 abschließen.
