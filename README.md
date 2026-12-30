@@ -8,6 +8,10 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Phase 6 ergänzt das reproduzierbare Deployment-Paket mit Produktions-Images, getrennten Staging-/Production-Services, Caddy, CI/CD, Backup/Restore und Uptime Kuma. Phase 7 enthält Testwochen- und Launch-Checklisten sowie zusätzliche Regressionstests für Multi-Händler-Kauf, Grenzwerte, Idempotenz und Mobile. Die echte Hetzner-Inbetriebnahme, manuelle Testwoche, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und finale Launch-Freigabe sind noch offen; der aktuelle Launch-Status ist NO-GO.
 
+## Design
+
+Die Shop-Oberfläche verwendet das ausdrücklich freigegebene Design aus dem klickbaren Prototyp als gemeinsames React-/Tailwind-Design-System. Dazu gehören die Markenfarben, das Blatt-Logo, die Hero-Illustration, Händler- und Produktkarten sowie die Fortschrittsanzeigen in Warenkorb und Checkout. Generische Demo-Bilder werden durch lokale React-SVG-Illustrationen ersetzt; echte Produkt- und Händlerfotos bleiben bevorzugt. Der Admin-Bereich und die fachliche Geschäftslogik sind davon nicht betroffen.
+
 ## Stack
 
 - Next.js 15 mit App Router und React 19

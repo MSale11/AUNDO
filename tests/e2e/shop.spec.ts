@@ -31,6 +31,20 @@ test("shows the landing page and merchant assortment", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("uses shared illustrations and accessible cart progress", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByTestId("hero-illustration")).toBeVisible();
+  await expect(page.getByTestId("brand-mark").first()).toBeVisible();
+  await expect(page.getByTestId("merchant-illustration").first()).toBeVisible();
+  await expect(page.getByTestId("product-illustration").first()).toBeVisible();
+
+  await page.goto("/warenkorb");
+  await expect(
+    page.getByRole("progressbar", { name: /Mindestbestellwert/ }),
+  ).toBeVisible();
+});
+
 test("filters products and calculates the cart after quantity changes", async ({
   page,
 }) => {
@@ -71,6 +85,13 @@ test("filters products and calculates the cart after quantity changes", async ({
   await expect(
     page.getByText("Mindestbestellwert erreicht.", { exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("progressbar", { name: /Mindestbestellwert/ }),
+  ).toHaveAttribute("aria-valuenow", "100");
+  const increaseBox = await increase.boundingBox();
+  expect(increaseBox).not.toBeNull();
+  expect(increaseBox!.width).toBeGreaterThanOrEqual(44);
+  expect(increaseBox!.height).toBeGreaterThanOrEqual(44);
   await expect(page.getByText(/36,49/)).toBeVisible();
   const deliveryWindow = page.getByTestId("delivery-window");
   await expect(deliveryWindow.getByText(/Deine Lieferung:/)).toBeVisible();
@@ -121,7 +142,17 @@ test("keeps central shop pages within a mobile viewport", async ({ page }) => {
   });
   for (let index = 0; index < 7; index += 1) await addButton.click();
 
-  for (const path of ["/", "/produkte", "/warenkorb", "/kasse", "/datenschutz"]) {
+  for (const path of [
+    "/",
+    "/produkte",
+    "/haendler/backstube-am-urban",
+    "/warenkorb",
+    "/kasse",
+    "/newsletter",
+    "/impressum",
+    "/datenschutz",
+    "/agb",
+  ]) {
     await page.goto(path);
     const dimensions = await page.evaluate(() => ({
       content: document.documentElement.scrollWidth,

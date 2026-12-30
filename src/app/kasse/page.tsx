@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutForm } from "@/components/checkout-form";
+import { PageHeader } from "@/components/page-header";
 import { getRuntimeConfig } from "@/config/runtime";
 import { getNextDeliveryWindow } from "@/commerce/delivery";
 
@@ -24,11 +25,12 @@ export default async function CheckoutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-green-800">
-        Sicher bestellen
-      </p>
-      <h1 className="mb-8 mt-2 text-4xl font-bold">Kasse</h1>
+    <div className="container-shell py-10 sm:py-12">
+      <PageHeader
+        eyebrow="Fast geschafft"
+        title="Kasse"
+        description="Prüfe deine Lieferdaten, bestätige das Lieferfenster und wähle deine Zahlungsart."
+      />
       <input type="hidden" name="tourDate" value={deliveryWindow.tourDate} />
       <CheckoutForm config={cartConfig} deliveryWindow={deliveryWindow} />
     </div>

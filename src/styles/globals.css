@@ -2,6 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-950;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-900 px-5 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-600;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stone-300 bg-transparent px-5 py-2.5 text-center text-sm font-bold text-brand-950 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey focus-visible:ring-offset-2;
+  }
+
+  .card-shell {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  .input-shell {
+    @apply mt-1 min-h-12 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-ink focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700;
+  }
+
+  .text-link {
+    @apply font-semibold text-brand-900 underline decoration-stone-300 underline-offset-4 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700;
+  }
+
+  .badge-shell {
+    @apply inline-flex items-center rounded-full bg-honey-soft px-3 py-1 text-xs font-bold text-amber-900;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media print {
   header,
   footer,

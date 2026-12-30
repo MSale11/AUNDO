@@ -14,14 +14,14 @@ export function AddToCartButton({ product }: { product: CartProduct }) {
   }
 
   return (
-    <div>
+    <div className="w-full sm:w-auto">
       <button
         type="button"
         onClick={handleAdd}
         aria-label={`${product.name} in den Warenkorb`}
-        className="min-h-11 w-full rounded-full bg-green-800 px-4 py-2 text-sm font-semibold text-white hover:bg-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 focus-visible:ring-offset-2"
+        className="min-h-11 w-full rounded-full bg-brand-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey focus-visible:ring-offset-2"
       >
-        {added ? "Hinzugefügt ✓" : "In den Warenkorb"}
+        {added ? "Hinzugefügt ✓" : "Hinzufügen +"}
       </button>
       <span aria-live="polite" className="sr-only">
         {added ? `${product.name} wurde in den Warenkorb gelegt.` : ""}

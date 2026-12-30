@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProductCard } from "@/components/product-card";
+import { PageHeader } from "@/components/page-header";
+import { ProductGrid } from "@/components/product-grid";
 import { listMerchants, listProducts, toProductCard } from "@/server/catalog";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
 type ProductsPageProps = {
   searchParams: Promise<{ haendler?: string | string[] }>;
 };
+
+const filterClass =
+  "inline-flex min-h-11 items-center rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-muted transition-colors hover:border-brand-700 hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey aria-current:border-brand-900 aria-current:bg-brand-900 aria-current:text-white";
 
 export default async function ProductsPage({
   searchParams,
@@ -28,28 +32,21 @@ export default async function ProductsPage({
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-green-800">
-        Regionales Sortiment
-      </p>
-      <h1 className="mt-2 text-4xl font-bold">
-        {selectedMerchant
-          ? `Produkte von ${selectedMerchant.name}`
-          : "Alle Produkte"}
-      </h1>
-      <p className="mt-3 max-w-2xl leading-7 text-stone-600">
-        Wähle Produkte mehrerer Händler und lege sie gemeinsam in den
-        Warenkorb.
-      </p>
+    <div className="container-shell py-10 sm:py-12">
+      <PageHeader
+        eyebrow="Frisch aus der Region"
+        title={selectedMerchant ? `Produkte von ${selectedMerchant.name}` : "Alle Produkte"}
+        description="Wähle Produkte mehrerer Händler und lege sie gemeinsam in deinen Warenkorb."
+      />
 
       <nav
         aria-label="Nach Händler filtern"
-        className="mt-6 flex flex-wrap gap-2"
+        className="mb-8 flex flex-wrap gap-2"
       >
         <Link
           href="/produkte"
           aria-current={!selectedSlug ? "page" : undefined}
-          className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:border-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 aria-current:border-green-800 aria-current:bg-green-800 aria-current:text-white"
+          className={filterClass}
         >
           Alle Produkte
         </Link>
@@ -58,7 +55,7 @@ export default async function ProductsPage({
             key={merchant.id}
             href={`/produkte?haendler=${encodeURIComponent(merchant.slug)}`}
             aria-current={selectedSlug === merchant.slug ? "page" : undefined}
-            className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:border-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 aria-current:border-green-800 aria-current:bg-green-800 aria-current:text-white"
+            className={filterClass}
           >
             {merchant.name}
           </Link>
@@ -66,24 +63,17 @@ export default async function ProductsPage({
       </nav>
 
       {products.length === 0 ? (
-        <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6">
+        <section className="card-shell p-6">
           <h2 className="text-xl font-semibold">Keine Produkte gefunden</h2>
-          <p className="mt-2 text-stone-600">
+          <p className="mt-2 text-muted">
             Für diese Auswahl sind derzeit keine aktiven Produkte vorhanden.
           </p>
-          <Link
-            href="/produkte"
-            className="mt-4 inline-block font-semibold text-green-900 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
-          >
+          <Link href="/produkte" className="text-link mt-4 inline-block">
             Alle Produkte anzeigen
           </Link>
         </section>
       ) : (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={toProductCard(product)} />
-          ))}
-        </div>
+        <ProductGrid products={products.map((product) => toProductCard(product))} />
       )}
     </div>
   );

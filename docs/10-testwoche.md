@@ -20,10 +20,10 @@ Wichtige Demo-Preise: Bauernbrot 4,50 €, Frische Eier 4,20 € je Zehnerkarton
 
 | ID | Durchführung und erwartetes Ergebnis | Nachweis | Status / Evidence |
 | --- | --- | --- | --- |
-| SHOP-01 | Startseite und `/haendler/backstube-am-urban` öffnen. Claim, Händlerstory, Sortiment und Gründungspartner-Badge sind sichtbar. | Playwright `shows the landing page and merchant assortment` | OFFEN |
+| SHOP-01 | Startseite und `/haendler/backstube-am-urban` öffnen. Claim, Händlerstory, Sortiment, Gründungspartner-Badge und gemeinsame Design-Illustrationen sind sichtbar. | Playwright `shows the landing page and merchant assortment`; `uses shared illustrations and accessible cart progress` | OFFEN |
 | SHOP-02 | 7 Bauernbrote und 2 Frische Eier aus zwei Händlern in einen Warenkorb legen und mit Karte bezahlen. Erwartung: eine `PAID`-Bestellung, zwei Positionen/ Merchant-IDs, Warenwert 39,90 €, Gebühr 4,99 €, Gesamt 44,89 €, genau eine Bestätigungsmail. | Playwright `completes one paid order with products from multiple merchants` | OFFEN |
-| SHOP-03 | Händlerfilter und Mengenänderung prüfen; Warenkorb bleibt nach Reload erhalten und Lieferfenster wird angezeigt. | Playwright `filters products and calculates the cart after quantity changes` | OFFEN |
-| SHOP-04 | Zentrale Seiten `/`, `/produkte`, `/warenkorb`, `/kasse`, `/datenschutz` bei 390×844 px öffnen. Kein horizontaler Overflow; Bestellbutton bleibt sichtbar. | Playwright `keeps central shop pages within a mobile viewport` | OFFEN |
+| SHOP-03 | Händlerfilter und Mengenänderung prüfen; Warenkorb bleibt nach Reload erhalten, Lieferfenster und Fortschrittsanzeigen werden angezeigt, Mengen-Controls sind mindestens 44 × 44 px groß. | Playwright `filters products and calculates the cart after quantity changes` | OFFEN |
+| SHOP-04 | Zentrale Seiten `/`, `/produkte`, `/haendler/backstube-am-urban`, `/warenkorb`, `/kasse`, `/newsletter`, `/impressum`, `/datenschutz` und `/agb` bei 390×844 px öffnen. Kein horizontaler Overflow; Bestellbutton bleibt sichtbar. | Playwright `keeps central shop pages within a mobile viewport` | OFFEN |
 
 ## MBW, Gebühren und Cutoff
 

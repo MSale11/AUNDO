@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalReviewNotice } from "@/components/legal-review-notice";
+import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Allgemeine Geschäftsbedingungen" };
 
@@ -15,13 +16,13 @@ const sections = [
 
 export default function AgbPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
+      <PageHeader eyebrow="Rechtliches" title="Allgemeine Geschäftsbedingungen" description="Stand: [DATUM ERGÄNZEN] [PRÜFEN DURCH ANWALT]" />
       <LegalReviewNotice />
-      <header><h1 className="text-4xl font-bold">Allgemeine Geschäftsbedingungen</h1><p className="mt-2 text-stone-600">Stand: [DATUM ERGÄNZEN] [PRÜFEN DURCH ANWALT]</p></header>
       {sections.map(([title, text]) => (
-        <section key={title} className="rounded-2xl border border-stone-200 bg-white p-6">
-          <h2 className="text-xl font-semibold">{title}</h2>
-          <p className="mt-3 leading-7 text-stone-700">{text}</p>
+        <section key={title} className="card-shell p-6">
+          <h2 className="text-xl font-bold text-brand-950">{title}</h2>
+          <p className="mt-3 leading-7 text-muted">{text}</p>
         </section>
       ))}
     </div>

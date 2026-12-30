@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { OrderStatus, ConfirmationEmailStatus } from "@prisma/client";
 import { formatMoney } from "@/commerce/money";
+import { Eyebrow } from "@/components/eyebrow";
 import { ReturnCartCleanup } from "@/components/return-cart-cleanup";
 import { prisma } from "@/lib/prisma";
 
@@ -78,7 +79,7 @@ export default async function CheckoutReturnPage({
   const nonce = (await headers()).get("x-nonce");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       {confirmed ? (
         <>
           <script
@@ -91,14 +92,17 @@ export default async function CheckoutReturnPage({
           <ReturnCartCleanup enabled />
         </>
       ) : null}
-      <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-green-800">
-          Bestellung {order.orderNumber}
-        </p>
-        <h1 className="mt-2 text-4xl font-bold">{content.title}</h1>
-        <p className="mt-4 leading-7 text-stone-600">{content.description}</p>
+      <section className="card-shell p-6 text-center sm:p-8">
+        <div className={`mx-auto grid h-20 w-20 place-items-center rounded-full text-3xl font-extrabold ${confirmed ? "bg-brand-100 text-brand-800" : "bg-honey-soft text-amber-900"}`} aria-hidden="true">
+          {confirmed ? "✓" : "!"}
+        </div>
+        <div className="mt-6">
+          <Eyebrow>Bestellung {order.orderNumber}</Eyebrow>
+        </div>
+        <h1 className="text-4xl font-extrabold tracking-tight text-brand-950">{content.title}</h1>
+        <p className="mt-4 leading-7 text-muted">{content.description}</p>
 
-        <dl className="mt-6 space-y-3 border-t border-stone-200 pt-5 text-sm">
+        <dl className="mt-6 space-y-3 border-t border-line pt-5 text-left text-sm text-muted">
           <div className="flex justify-between gap-4">
             <dt>Gesamtbetrag</dt>
             <dd className="font-bold">
@@ -126,16 +130,16 @@ export default async function CheckoutReturnPage({
           </div>
         </dl>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/produkte"
-            className="inline-flex min-h-11 items-center rounded-full bg-green-800 px-5 py-2 font-semibold text-white hover:bg-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
+            className="button-primary"
           >
             Weiter einkaufen
           </Link>
           <Link
             href="/warenkorb"
-            className="inline-flex min-h-11 items-center rounded-full border border-stone-300 px-5 py-2 font-semibold hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
+            className="button-secondary"
           >
             Zum Warenkorb
           </Link>

@@ -104,11 +104,11 @@ export function CheckoutForm({
 
   if (items.length === 0) {
     return (
-      <section className="rounded-2xl border border-stone-200 bg-white p-6">
-        <h2 className="text-xl font-semibold">Dein Warenkorb ist leer</h2>
+      <section className="card-shell p-6 sm:p-7">
+        <h2 className="text-xl font-bold text-brand-950">Dein Warenkorb ist leer</h2>
         <Link
           href="/produkte"
-          className="mt-4 inline-block font-semibold text-green-900 underline underline-offset-4"
+          className="text-link mt-4 inline-block"
         >
           Produkte entdecken
         </Link>
@@ -117,18 +117,18 @@ export function CheckoutForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+    <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="space-y-6">
-        <section className="rounded-2xl border border-stone-200 bg-white p-6">
-          <h2 className="text-xl font-semibold">Lieferfenster bestätigen</h2>
-          <p className="mt-3 text-lg font-bold text-green-900">
+        <section className="card-shell p-6 sm:p-7">
+          <h2 className="text-xl font-bold text-brand-950">Lieferfenster bestätigen</h2>
+          <p className="mt-3 text-lg font-bold text-brand-900">
             Deine Lieferung: {deliveryWindow.weekday}, {deliveryWindow.timeLabel}
           </p>
-          <p className="mt-1 text-stone-600">{deliveryWindow.dateLabel}</p>
-          <p className="mt-2 text-sm text-stone-600">
+          <p className="mt-1 text-muted">{deliveryWindow.dateLabel}</p>
+          <p className="mt-2 text-sm text-muted">
             Bestellschluss: {deliveryWindow.cutoffLabel}
           </p>
-          <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl bg-green-50 p-4 text-sm leading-6">
+          <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-brand-50 p-4 text-sm leading-6 text-brand-950">
             <input
               type="checkbox"
               required
@@ -137,16 +137,16 @@ export function CheckoutForm({
                 setDeliveryConfirmed(event.target.checked);
                 resetCheckoutKey();
               }}
-              className="mt-1 h-5 w-5 accent-green-800"
+              className="mt-1 h-5 w-5 accent-brand-800"
             />
             <span>Ich bestätige das Lieferfenster.</span>
           </label>
         </section>
 
-        <section className="rounded-2xl border border-stone-200 bg-white p-6">
-          <h2 className="text-xl font-semibold">Kundendaten</h2>
+        <section className="card-shell p-6 sm:p-7">
+          <h2 className="text-xl font-bold text-brand-950">Kundendaten</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium">
+            <label className="text-sm font-bold text-brand-950">
               Vorname
               <input
                 type="text"
@@ -156,10 +156,10 @@ export function CheckoutForm({
                 autoComplete="given-name"
                 value={customer.firstName}
                 onChange={(event) => updateCustomer("firstName", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-sm font-bold text-brand-950">
               Nachname
               <input
                 type="text"
@@ -169,10 +169,10 @@ export function CheckoutForm({
                 autoComplete="family-name"
                 value={customer.lastName}
                 onChange={(event) => updateCustomer("lastName", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium sm:col-span-2">
+            <label className="text-sm font-bold text-brand-950 sm:col-span-2">
               E-Mail-Adresse
               <input
                 type="email"
@@ -180,20 +180,20 @@ export function CheckoutForm({
                 autoComplete="email"
                 value={customer.email}
                 onChange={(event) => updateCustomer("email", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium sm:col-span-2">
+            <label className="text-sm font-bold text-brand-950 sm:col-span-2">
               Telefon (optional)
               <input
                 type="tel"
                 autoComplete="tel"
                 value={customer.phone}
                 onChange={(event) => updateCustomer("phone", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium sm:col-span-2">
+            <label className="text-sm font-bold text-brand-950 sm:col-span-2">
               Straße und Hausnummer
               <input
                 type="text"
@@ -202,10 +202,10 @@ export function CheckoutForm({
                 autoComplete="street-address"
                 value={customer.street}
                 onChange={(event) => updateCustomer("street", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-sm font-bold text-brand-950">
               Postleitzahl
               <input
                 type="text"
@@ -215,10 +215,10 @@ export function CheckoutForm({
                 autoComplete="postal-code"
                 value={customer.postalCode}
                 onChange={(event) => updateCustomer("postalCode", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
-            <label className="text-sm font-medium">
+            <label className="text-sm font-bold text-brand-950">
               Ort
               <input
                 type="text"
@@ -227,16 +227,16 @@ export function CheckoutForm({
                 autoComplete="address-level2"
                 value={customer.city}
                 onChange={(event) => updateCustomer("city", event.target.value)}
-                className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+                className="input-shell"
               />
             </label>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-stone-200 bg-white p-6">
-          <h2 className="text-xl font-semibold">Zahlart</h2>
+        <section className="card-shell p-6 sm:p-7">
+          <h2 className="text-xl font-bold text-brand-950">Zahlart</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-stone-300 p-4 has-[:checked]:border-green-700 has-[:checked]:bg-green-50">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-stone-300 p-4 transition-colors has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50">
               <input
                 type="radio"
                 name="payment-method"
@@ -246,11 +246,11 @@ export function CheckoutForm({
                   setMethod("creditcard");
                   resetCheckoutKey();
                 }}
-                className="h-5 w-5 accent-green-800"
+                className="h-5 w-5 accent-brand-800"
               />
-              <span className="font-semibold">Kreditkarte</span>
+              <span className="font-bold text-brand-950">Kreditkarte</span>
             </label>
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-stone-300 p-4 has-[:checked]:border-green-700 has-[:checked]:bg-green-50">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-stone-300 p-4 transition-colors has-[:checked]:border-brand-700 has-[:checked]:bg-brand-50">
               <input
                 type="radio"
                 name="payment-method"
@@ -260,13 +260,13 @@ export function CheckoutForm({
                   setMethod("klarna");
                   resetCheckoutKey();
                 }}
-                className="h-5 w-5 accent-green-800"
+                className="h-5 w-5 accent-brand-800"
               />
-              <span className="font-semibold">Klarna (Später zahlen)</span>
+              <span className="font-bold text-brand-950">Klarna (Später zahlen)</span>
             </label>
           </div>
           {method === "klarna" ? (
-            <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-950">
+            <p className="mt-4 rounded-2xl bg-honey-soft p-4 text-sm leading-6 text-amber-950">
               Klarna prüft jede Zahlung individuell. Ein Später-zahlen-Kauf ist
               daher nicht garantiert. Es gelten die Bedingungen von Klarna.
             </p>
@@ -274,9 +274,9 @@ export function CheckoutForm({
         </section>
       </div>
 
-      <aside className="h-fit rounded-2xl border border-stone-200 bg-white p-6 lg:sticky lg:top-6">
-        <h2 className="text-xl font-semibold">Deine Bestellung</h2>
-        <ul className="mt-4 space-y-2 text-sm">
+      <aside className="card-shell h-fit p-6 sm:p-7 lg:sticky lg:top-28">
+        <h2 className="text-xl font-bold text-brand-950">Deine Bestellung</h2>
+        <ul className="mt-4 space-y-2 text-sm text-muted">
           {items.map((item) => (
             <li key={item.productId} className="flex justify-between gap-3">
               <span>
@@ -288,7 +288,7 @@ export function CheckoutForm({
             </li>
           ))}
         </ul>
-        <dl className="mt-4 space-y-3 border-t border-stone-200 pt-4 text-sm">
+        <dl className="mt-4 space-y-3 border-t border-line pt-4 text-sm text-muted">
           <div className="flex justify-between gap-4">
             <dt>Warenwert</dt>
             <dd>{formatMoney(totals.subtotalCents, config.currency)}</dd>
@@ -301,7 +301,7 @@ export function CheckoutForm({
                 : formatMoney(totals.deliveryFeeCents, config.currency)}
             </dd>
           </div>
-          <div className="flex justify-between gap-4 text-lg font-bold">
+          <div className="flex justify-between gap-4 text-lg font-extrabold text-brand-950">
             <dt>Gesamt</dt>
             <dd>{formatMoney(totals.totalCents, config.currency)}</dd>
           </div>
@@ -321,11 +321,11 @@ export function CheckoutForm({
           disabled={
             submitting || !totals.isMinimumMet || items.length === 0
           }
-          className="mt-5 min-h-11 w-full rounded-full bg-green-800 px-4 py-2 font-semibold text-white hover:bg-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-600"
+          className="button-primary mt-5 w-full"
         >
           {submitting ? "Checkout wird erstellt …" : "Zahlungspflichtig bestellen"}
         </button>
-        <p className="mt-3 text-xs leading-5 text-stone-500">
+        <p className="mt-3 text-center text-xs leading-5 text-muted">
           Preise und Verfügbarkeit werden beim Absenden serverseitig erneut
           geprüft.
         </p>
