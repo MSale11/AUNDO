@@ -11,9 +11,15 @@
 
 Die Katalogrouten sind mit `force-dynamic` als serverseitig zur Laufzeit gerenderte Seiten konfiguriert. Ein Production-Build benötigt dadurch keine Datenbankverbindung.
 
+## Design-System
+
+Das ausdrücklich freigegebene Prototyp-Design ist über gemeinsame Komponenten umgesetzt: `Brand`, `Eyebrow`, `PageHeader`, `HeroIllustration`, `ProductVisual`, `MerchantVisual` und `ProductGrid`. Tailwind enthält die zentralen Markenfarben, Abstände und Schatten. Generische Demo-Bilder werden durch lokale React-SVG-Illustrationen ersetzt; echte Uploads und sonstige hinterlegte Fotos bleiben bevorzugt. Gefilterte Ergebnisse mit zwei Produkten nutzen ein ausbalanciertes Zweispalten-Grid.
+
+Warenkorb und Checkout verwenden dieselben Karten, Buttons und Formularfelder. Die MBW- und Portofrei-Anzeigen nutzen native `progress`-Elemente mit zugänglichem Namen und benötigen keine Inline-Styles, wodurch die produktive CSP strikt bleibt. Mengen-Controls haben mindestens 44 × 44 Pixel. Der Admin-Bereich und die fachliche Berechnung bleiben unverändert.
+
 ## Demo-Daten
 
-`prisma/seed.mjs` legt drei deutlich als Demo gekennzeichnete Händler, drei Kategorien, sieben Produkte und die Standardkonfiguration an. Der Seed verwendet Upserts und ist idempotent. Kontaktdaten verwenden die reservierte Domain `.invalid`; Bilder sind lokale SVG-Platzhalter unter `public/images`.
+`prisma/seed.mjs` legt drei deutlich als Demo gekennzeichnete Händler, drei Kategorien, sieben Produkte und die Standardkonfiguration an. Der Seed verwendet Upserts und ist idempotent. Kontaktdaten verwenden die reservierte Domain `.invalid`; der Seed verweist auf lokale SVG-Platzhalter unter `public/images`, die die Design-Komponenten durch eigene Illustrationen ersetzen.
 
 ```bash
 npm run prisma:seed

@@ -97,3 +97,7 @@ Staging deployt erst nach erfolgreichem Gesamt-CI auf `main`; Production erforde
 ## ADR-024: Testnachweise erzeugen kein automatisches Launch-Go
 
 Phase 7 trennt automatisierte Regressionstests von manueller Provider-, Rechts-, Behörden- und Produktionsabnahme. Die Testwoche dokumentiert Schritte, erwartete Ergebnisse, Evidence und Findings; die Launch-Checkliste führt die Pflichtgates in Reihenfolge. Solange externe Nachweise oder hohe Findings offen sind, gilt NO-GO. SEPA und Klarna-Capture werden nicht durch Testdokumentation als implementiert dargestellt und erfordern eigene Freigaben.
+
+## ADR-025: Freigegebenes Prototyp-Design als Shared Design System
+
+Auf ausdrückliche Gründerfreigabe wird die Optik des klickbaren Prototyps in die echte Next.js-Anwendung übernommen. Zentrale React-Komponenten und Tailwind-Tokens definieren Markenfarben, Logo, Hero, Karten, Abstände und Formulare. Generische Demo-Bildpfade werden durch lokale SVG-Illustrationen ersetzt; echte Produkt- und Händlerfotos haben weiterhin Vorrang. Fortschrittsanzeigen verwenden native `progress`-Elemente statt Inline-Styles, damit die produktive CSP unverändert strikt bleiben kann. Zugängliche Namen, Preis- und Cutoff-Logik, Checkout, Admin und externe Dienste bleiben unverändert. Playwright prüft die neuen Komponenten, mindestens 44 Pixel große Mengen-Controls und neun zentrale Routen bei 390 × 844 Pixeln.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CartView } from "@/components/cart-view";
+import { PageHeader } from "@/components/page-header";
 import { getRuntimeConfig } from "@/config/runtime";
 import { getNextDeliveryWindow } from "@/commerce/delivery";
 
@@ -24,11 +25,12 @@ export default async function CartPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-green-800">
-        Gebündelt bestellen
-      </p>
-      <h1 className="mb-8 mt-2 text-4xl font-bold">Dein Warenkorb</h1>
+    <div className="container-shell py-10 sm:py-12">
+      <PageHeader
+        eyebrow="Deine Auswahl"
+        title="Dein Warenkorb"
+        description="Alle Produkte deiner regionalen Händler in einer gemeinsamen Bestellung."
+      />
       <CartView config={cartConfig} deliveryWindow={deliveryWindow} />
     </div>
   );

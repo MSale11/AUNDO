@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { formatMoney } from "@/commerce/money";
+import { Eyebrow } from "@/components/eyebrow";
 import {
   areMockServicesEnabled,
   getPaymentProviderName,
@@ -27,40 +28,32 @@ export default async function MockPaymentPage({
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12">
-      <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-wide text-amber-800">
-          Nur für automatisierte Tests
-        </p>
-        <h1 className="mt-2 text-3xl font-bold">Mock-Zahlung</h1>
-        <dl className="mt-6 space-y-3 text-sm">
+    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+      <section className="card-shell p-6 sm:p-8">
+        <Eyebrow>Nur für automatisierte Tests</Eyebrow>
+        <h1 className="text-3xl font-extrabold text-brand-950">Mock-Zahlung</h1>
+        <dl className="mt-6 space-y-3 text-sm text-muted">
           <div className="flex justify-between gap-4">
             <dt>Bestellung</dt>
-            <dd className="font-semibold">{payment.orderNumber}</dd>
+            <dd className="font-semibold text-ink">{payment.orderNumber}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt>Zahlart</dt>
             <dd>{payment.method === "klarna" ? "Klarna" : "Kreditkarte"}</dd>
           </div>
-          <div className="flex justify-between gap-4 text-lg font-bold">
+          <div className="flex justify-between gap-4 border-t border-line pt-4 text-lg font-extrabold text-brand-950">
             <dt>Betrag</dt>
             <dd>{formatMoney(payment.amountCents, payment.currency)}</dd>
           </div>
         </dl>
         <div className="mt-8 grid gap-3">
           <form action={`/mock-payment/${payment.id}/complete`} method="post">
-            <button
-              type="submit"
-              className="min-h-11 w-full rounded-full bg-green-800 px-4 py-2 font-semibold text-white hover:bg-green-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
-            >
+            <button type="submit" className="button-primary w-full">
               Zahlung erfolgreich
             </button>
           </form>
           <form action={`/mock-payment/${payment.id}/cancel`} method="post">
-            <button
-              type="submit"
-              className="min-h-11 w-full rounded-full border border-stone-300 px-4 py-2 font-semibold hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
-            >
+            <button type="submit" className="button-secondary w-full">
               Zahlung abbrechen
             </button>
           </form>

@@ -37,7 +37,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={submit} className="mt-6">
-      <label className="block text-sm font-medium">
+      <label className="block text-sm font-bold text-brand-950">
         E-Mail-Adresse
         <input
           type="email"
@@ -46,14 +46,14 @@ export function NewsletterForm() {
           autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 focus:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-700"
+          className="input-shell"
         />
       </label>
-      <button type="submit" disabled={submitting} className="mt-4 min-h-11 rounded-full bg-green-800 px-6 py-2 font-semibold text-white hover:bg-green-900 disabled:cursor-wait disabled:bg-stone-400">
+      <button type="submit" disabled={submitting} className="button-primary mt-4">
         {submitting ? "Anmeldung läuft …" : "Newsletter anmelden"}
       </button>
-      {message ? <p role="status" className="mt-4 rounded-xl bg-green-50 p-4 text-sm leading-6 text-green-900">{message}</p> : null}
-      {error ? <p role="alert" className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-800">{error}</p> : null}
+      {message ? <p role="status" className="mt-4 rounded-2xl bg-brand-50 p-4 text-sm leading-6 text-brand-900">{message}</p> : null}
+      {error ? <p role="alert" className="mt-4 rounded-2xl bg-red-50 p-4 text-sm text-red-800">{error}</p> : null}
     </form>
   );
 }
