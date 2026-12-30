@@ -8,7 +8,7 @@ Phase 1 verwendet Next.js 15.5.31, React 19.3.1, TypeScript 5.9.3, Prisma 6.12.0
 
 Nach ausdrücklicher Klärung gelten 30 € Mindestbestellwert, 4,99 € Liefergebühr und Portofrei ab 80 €. Diese Werte ersetzen die abweichenden Angaben von 20 € beziehungsweise 50 € in älteren Entwurfsabschnitten.
 
-Die Standardprovision beträgt 15 %, die Untergrenze 12 % und der Treuerabatt einen Prozentpunkt je vollem Jahr. Alle Werte sind über Umgebungsvariablen überschreibbar; das `Config`-Modell ermöglicht später eine Admin-Pflege in der Datenbank.
+Die Standardprovision beträgt 15 %, die Untergrenze 12 % und der Treuerabatt einen Prozentpunkt je vollem Jahr. Alle Werte sind über Umgebungsvariablen oder die Admin-Pflege in der Datenbank änderbar; bekannte Datenbank-Overrides haben Vorrang.
 
 ## ADR-003: Lokale Entwicklung ohne öffentliche Bindung
 
@@ -53,3 +53,23 @@ Der Server berechnet alle Preise neu und vergibt einen UUID-Checkout-Schlüssel 
 ## ADR-013: Klarna-Autorisierung ist nicht Capture
 
 Ein Klarna-Status `authorized` wird als `ACCEPTED` gespeichert und bestätigt die Bestellung, löst aber noch keine Capturierung des Geldbetrags aus. Vor Live-Gang ist ein Capture-Prozess bei Auslieferung inklusive Fehlerfällen Pflicht. Die externe Mollie- und SMTP-Abnahme bleibt von Zugangsdaten und einer öffentlich erreichbaren HTTPS-Umgebung abhängig.
+
+## ADR-014: Geschlossener Admin-Login mit Better Auth
+
+Phase 4 verwendet Better Auth 1.7.32 mit Prisma und E-Mail/Passwort. Die öffentliche Registrierung ist deaktiviert. Der Seed provisioniert den Admin aus zusammen zu setzenden Umgebungswerten und hasht das Passwort mit Better Auth. Dashboard-Seiten, Server Actions und Export-Routen prüfen die Admin-Rolle serverseitig.
+
+## ADR-015: Datenbankkonfiguration mit Vorrang
+
+Die zehn bekannten `Config`-Einträge überschreiben ihre Umgebungsvariablen zur Laufzeit. Shop, Checkout, Startseite und Abrechnung verwenden dieselbe Auflösung. Der Seed überschreibt vorhandene Werte nicht; ein Admin-Reset entfernt nur die bekannten Overrides. Die Standardprovision ist Vorgabewert für neue Händler, während bestehende Händler ihren eigenen Satz behalten.
+
+## ADR-016: Lokale, validierte Produkt-Uploads
+
+Produktbilder werden nicht in einem US-Dienst abgelegt. Zulässig sind JPEG, PNG und WebP bis 5 MiB mit passender Dateisignatur und UUID-Dateinamen. Die Auslieferung erfolgt aus `UPLOAD_DIR` über die Anwendung mit `nosniff`. `.data` ist von Git und Docker-Images ausgeschlossen; für Produktion sind persistentes Volume und Backup erforderlich.
+
+## ADR-017: Kommissionierung und Paid-only-Abrechnung
+
+Kommissionierlisten berücksichtigen `PAID` und `ACCEPTED`. Die monatliche Händlerabrechnung berücksichtigt nach ausdrücklicher Gründerentscheidung ausschließlich `PAID` nach Lieferdatum. Der Umsatz ist der Brutto-Warenwert der Positions-Snapshots ohne Liefergebühr. Die 0-%-Testphase umfasst Startmonat und zwei Folgemonate. Danach gelten Händlersatz abzüglich Treuerabatt und die konfigurierte Untergrenze; gerundet wird kaufmännisch auf Cent. Nur `DRAFT`-Abrechnungen dürfen erneut exportiert werden.
+
+## ADR-018: Deterministische Warenkorbleerung nach Zahlung
+
+Die bestätigte Retourseite enthält ein statisches Inline-Script, das `sales-fce-cart-v1` bereits während des HTML-Parsings entfernt. Ein Layout-Effekt synchronisiert zusätzlich React-State und localStorage für clientseitige Navigationen. Das zuvor verwendete `next/script` mit `beforeInteractive` erzeugte nur einen Loader-Eintrag und verhinderte den Race bei schneller Weiternavigation nicht zuverlässig. Die CSP-Härtung in Phase 5 muss das statische Script über Nonce oder Hash berücksichtigen.

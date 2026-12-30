@@ -6,13 +6,14 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 bis Phase 3 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks und E-Mail-Outbox. Admin, Recht und Datenschutz, Deployment, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
+Phase 1 bis Phase 4 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox sowie ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung. Recht und Datenschutz, Deployment, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
 
 ## Stack
 
 - Next.js 15 mit App Router und React 19
 - TypeScript und Tailwind CSS
 - Prisma 6 mit PostgreSQL 16
+- Better Auth für den geschlossenen Admin-Login
 - `mollie-api-typescript` und Nodemailer mit austauschbaren Test-Providern
 - Vitest und Playwright
 - Docker Compose für die lokale Entwicklung
@@ -32,9 +33,9 @@ docker compose exec app npx prisma migrate deploy
 docker compose exec app npm run prisma:seed
 ```
 
-Vor dem Start in `.env` den Platzhalter `change-me` bei `POSTGRES_PASSWORD` und `DATABASE_URL` durch dasselbe lokale Entwicklungspasswort ersetzen. Compose überschreibt den Datenbank-Host für den App-Container automatisch durch den Servicenamen `postgres`.
+Vor dem Start in `.env` den Platzhalter `change-me` bei `POSTGRES_PASSWORD` und `DATABASE_URL` durch dasselbe lokale Entwicklungspasswort ersetzen. Außerdem `BETTER_AUTH_SECRET` mit einem eigenen langen Zufallswert sowie `ADMIN_EMAIL` und ein starkes `ADMIN_PASSWORD` setzen; der Seed provisioniert daraus den Admin. Compose überschreibt den Datenbank-Host für den App-Container automatisch durch den Servicenamen `postgres`.
 
-Die Ports sind ausschließlich an `127.0.0.1` gebunden. Der Demo-Shop ist unter `http://127.0.0.1:3000` erreichbar. Die Beispieldaten sind keine echten Händler oder Produkte.
+Die Ports sind ausschließlich an `127.0.0.1` gebunden. Der Demo-Shop ist unter `http://127.0.0.1:3000`, der Admin unter `http://127.0.0.1:3000/admin/login` erreichbar. Die Beispieldaten sind keine echten Händler oder Produkte.
 
 ## Prüfung
 
@@ -51,6 +52,9 @@ Für E2E-Tests werden eine migrierte und geseedete Datenbank sowie Chromium ben�
 
 ```bash
 npx playwright install chromium
+set -a
+. ./.env
+set +a
 npm run test:e2e
 ```
 
@@ -67,7 +71,7 @@ npm run test:e2e
 | Lieferung | Dienstag und Freitag, 12–20 Uhr |
 | Bestell-Cutoff | Sonntag beziehungsweise Mittwoch, 23:59 Uhr in Europe/Berlin |
 
-Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen überschrieben werden.
+Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen oder im Admin unter `/admin/einstellungen` geändert werden. Datenbankwerte haben Vorrang; Details stehen in [Admin, Kommissionierung und Abrechnung](docs/07-admin.md).
 
 ## Dokumentation
 
@@ -77,4 +81,5 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Arbeitsprozesse](docs/04-processes.md)
 - [Shop-Front und Warenkorb](docs/05-shop-front.md)
 - [Checkout, Zahlungen und Bestellbestätigung](docs/06-checkout-payments.md)
+- [Admin, Kommissionierung und Abrechnung](docs/07-admin.md)
 - [Backlog](docs/backlog.md)

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CartView } from "@/components/cart-view";
-import { loadDeliveryConfig } from "@/config/delivery";
-import { loadShopConfig } from "@/config/shop";
+import { getRuntimeConfig } from "@/config/runtime";
 import { getNextDeliveryWindow } from "@/commerce/delivery";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +10,11 @@ export const metadata: Metadata = {
   description: "Warenkorb mit Gebühren, Mindestbestellwert und Lieferfenster.",
 };
 
-export default function CartPage() {
-  const shopConfig = loadShopConfig();
+export default async function CartPage() {
+  const { shop: shopConfig, delivery: deliveryConfig } = await getRuntimeConfig();
   const deliveryWindow = getNextDeliveryWindow(
     new Date(),
-    loadDeliveryConfig(),
+    deliveryConfig,
   );
   const cartConfig = {
     minimumOrderValueCents: shopConfig.minimumOrderValueCents,

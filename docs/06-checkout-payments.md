@@ -18,7 +18,7 @@
 - `PAYMENT_PROVIDER=mock` verwendet einen lokalen Provider, dessen Komplett- und Abbruchrouten denselben HTTP-Webhook aufrufen wie Mollie.
 - Mocks sind außerhalb der Produktion standardmäßig erlaubt. In Produktion benötigen sie zusätzlich `ALLOW_MOCK_SERVICES=true` und dürfen nicht versehentlich aktiv sein.
 
-Für Klarna werden Positionen, Rechnungs- und Lieferadresse übergeben. `authorized` wird als `ACCEPTED` behandelt. **Vor einem Live-Betrieb muss der Capture-Prozess bei Auslieferung noch implementiert und getestet werden.** Klarna prüft jede Zahlung individuell; eine Annahme ist nicht garantiert. Optionale VAT-Felder werden nicht mit erfundenen Steuerwerten befüllt. Die brutto/netto-Definition bleibt vor produktiver Nutzung zu klären.
+Für Klarna werden Positionen, Rechnungs- und Lieferadresse übergeben. `authorized` wird als `ACCEPTED` behandelt. **Vor einem Live-Betrieb muss der Capture-Prozess bei Auslieferung noch implementiert und getestet werden.** Klarna prüft jede Zahlung individuell; eine Annahme ist nicht garantiert. Optionale VAT-Felder werden nicht mit erfundenen Steuerwerten befüllt. Für die Händlerabrechnung ist der Brutto-Warenumsatz verbindlich definiert; steuerlich prüffähige Belegdaten und VAT-Angaben bleiben vor produktiver Nutzung zu klären.
 
 SEPA-Lastschrift ist nicht Teil dieser Freigabe. Der erforderliche Mandats- und Erstautorisierungsflow steht im Backlog.
 
@@ -68,4 +68,4 @@ Zugangsdaten werden ausschließlich lokal oder als GitHub-/Deployment-Secrets hi
 
 ## Tests und Migration
 
-Die Migration `20261229162411_checkout_payments` ergänzt Checkout-Felder und die E-Mail-Outbox. CI führt Migration, Schema-Diff, Seed, Unit-Tests und acht Playwright-Tests aus. Die Kauftests prüfen Karte, Klarna, Abbruch, doppelte Webhooks, serverseitige Preisneuberechnung, Outbox-Status und Attempt-Zählung direkt in PostgreSQL.
+Die Migration `20261229162411_checkout_payments` ergänzt Checkout-Felder und die E-Mail-Outbox. CI führt Migration, Schema-Diff, Seed, Unit-Tests und die Playwright-Suite aus. Die Kauftests prüfen Karte, Klarna, Abbruch, doppelte Webhooks, serverseitige Preisneuberechnung, Outbox-Status und Attempt-Zählung direkt in PostgreSQL.

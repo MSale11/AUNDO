@@ -78,7 +78,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const clearCart = useCallback(() => {
+    window.localStorage.removeItem(STORAGE_KEY);
+    setItems([]);
+  }, []);
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   const value = useMemo(

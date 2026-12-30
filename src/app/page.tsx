@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { getRuntimeConfig } from "@/config/runtime";
 import { listMerchants, listProducts, toProductCard } from "@/server/catalog";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [merchants, products] = await Promise.all([
+  const [merchants, products, { delivery }] = await Promise.all([
     listMerchants(),
     listProducts(),
+    getRuntimeConfig(),
   ]);
+  const cutoffTime = `${String(delivery.cutoffHour).padStart(2, "0")}:${String(delivery.cutoffMinute).padStart(2, "0")}`;
 
   return (
     <>
@@ -123,8 +126,8 @@ export default async function HomePage() {
             Gebündelte Lieferung
           </h2>
           <p className="mt-2 leading-7 text-green-900">
-            Lieferung am Dienstag und Freitag zwischen 12 und 20 Uhr. Der
-            Bestellschluss ist Sonntag beziehungsweise Mittwoch um 23:59 Uhr.
+            Lieferung am Dienstag und Freitag zwischen {delivery.startHour} und {delivery.endHour} Uhr. Der
+            Bestellschluss ist Sonntag beziehungsweise Mittwoch um {cutoffTime} Uhr.
             Dein konkretes Lieferfenster siehst du jederzeit im Warenkorb.
           </p>
         </section>
