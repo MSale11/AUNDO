@@ -32,4 +32,12 @@ Die zunächst gewählten Dependency-Versionen wurden nach einem npm-Audit mit be
 
 ## ADR-008: Initiale Migration und Datenbankprüfung
 
-Auf den ausdrücklichen Weiter-Auftrag wurde die initiale Migration aus dem freigegebenen Schema generiert und versioniert. Seed-Daten bleiben ausgeschlossen. CI startet ein ephemeres PostgreSQL 16, führt `prisma migrate deploy` aus und gleicht die resultierende Datenbank per Schema-Diff mit `prisma/schema.prisma` ab.
+Auf den ausdrücklichen Weiter-Auftrag wurde die initiale Migration aus dem freigegebenen Schema generiert und versioniert. Seed-Daten blieben in Phase 1 ausgeschlossen. CI startet ein ephemeres PostgreSQL 16, führt `prisma migrate deploy` aus und gleicht die resultierende Datenbank per Schema-Diff mit `prisma/schema.prisma` ab.
+
+## ADR-009: Demo-Katalog ohne externe Dienste
+
+Phase 2 verwendet einen idempotenten Seed mit klar gekennzeichneten Demo-Händlern und Demo-Produkten. Sämtliche Bilder sind lokale SVG-Platzhalter. Für Katalog und Warenkorb werden keine externen Bild-, Analyse- oder Cloud-Dienste aufgerufen. Der Seed ist nicht für den Produktivbetrieb vorgesehen.
+
+## ADR-010: Reine Warenkorb- und Cutoff-Logik
+
+Gebühren und Lieferfenster werden in separaten reinen Modulen berechnet. Der Warenkorb liegt bis zur Checkout-Phase nur validiert im `localStorage` des Browsers; es wird noch keine Bestellung erzeugt. Die Cutoff-Berechnung nutzt `Europe/Berlin` über `Intl` und wird an Winterzeit, Sommerzeit und beiden Zeitumstellungen getestet. Der exakte Cutoff-Zeitpunkt ist einschließlich, jeder spätere Zeitpunkt gehört zur nächsten Tour.

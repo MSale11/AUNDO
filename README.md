@@ -6,7 +6,7 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 stellt die Projektgrundlage, die lokale Docker-Umgebung, das freigegebene Datenmodell mit initialer Migration, Unit-Tests, CI und die Projektdokumentation bereit. Seed-Daten, Shop-Seiten, Checkout und Admin-Funktionen sind noch nicht umgesetzt.
+Phase 1 und Phase 2 sind umgesetzt: Projektgrundlage, Datenmodell mit initialer Migration, Demo-Katalog, responsive Shop-Seiten, Händlerfilter, Warenkorb über mehrere Händler sowie getestete Gebühren- und Cutoff-Logik. Checkout, Zahlungen, Admin, Recht und Datenschutz, Deployment und Launch-Testwoche sind noch offen.
 
 ## Stack
 
@@ -15,7 +15,7 @@ Phase 1 stellt die Projektgrundlage, die lokale Docker-Umgebung, das freigegeben
 - Prisma 6 mit PostgreSQL 16
 - Vitest und Playwright
 - Docker Compose für die lokale Entwicklung
-- GitHub Actions für Lint, Typecheck, Prisma-Validierung und Unit-Tests
+- GitHub Actions für Audit, Migration, Lint, Typecheck, Build, Unit- und E2E-Tests
 
 ## Schnellstart
 
@@ -28,11 +28,12 @@ npm run prisma:generate
 npm run prisma:validate
 docker compose up --build -d
 docker compose exec app npx prisma migrate deploy
+docker compose exec app npm run prisma:seed
 ```
 
 Vor dem Start in `.env` den Platzhalter `change-me` bei `POSTGRES_PASSWORD` und `DATABASE_URL` durch dasselbe lokale Entwicklungspasswort ersetzen. Compose überschreibt den Datenbank-Host für den App-Container automatisch durch den Servicenamen `postgres`.
 
-Die Ports sind ausschließlich an `127.0.0.1` gebunden. Da in Phase 1 noch keine Shop-Seiten existieren, ist noch keine Storefront verfügbar.
+Die Ports sind ausschließlich an `127.0.0.1` gebunden. Der Demo-Shop ist unter `http://127.0.0.1:3000` erreichbar. Die Beispieldaten sind keine echten Händler oder Produkte.
 
 ## Prüfung
 
@@ -45,7 +46,12 @@ npm run prisma:validate
 npm audit --audit-level=high
 ```
 
-Playwright ist konfiguriert. E2E-Tests werden mit dem Bestellfluss in einer späteren Phase ergänzt.
+Für E2E-Tests werden eine migrierte und geseedete Datenbank sowie Chromium benötigt:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
 
 ## Fachliche Startwerte
 
@@ -57,6 +63,8 @@ Playwright ist konfiguriert. E2E-Tests werden mit dem Bestellfluss in einer spä
 | Standardprovision | 15 % |
 | Provisionsuntergrenze | 12 % |
 | Treuerabatt | 1 Prozentpunkt je vollem Jahr |
+| Lieferung | Dienstag und Freitag, 12–20 Uhr |
+| Bestell-Cutoff | Sonntag beziehungsweise Mittwoch, 23:59 Uhr in Europe/Berlin |
 
 Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen überschrieben werden.
 
@@ -66,4 +74,5 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Datenmodell](docs/02-data-model.md)
 - [Entscheidungen](docs/03-decisions.md)
 - [Arbeitsprozesse](docs/04-processes.md)
+- [Shop-Front und Warenkorb](docs/05-shop-front.md)
 - [Backlog](docs/backlog.md)

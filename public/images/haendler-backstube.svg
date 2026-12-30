@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">Demo-Bild der Backstube am Urban</title>
+  <rect width="800" height="500" fill="#f3d59a"/>
+  <path d="M190 330c0-120 90-210 210-210s210 90 210 210v70H190z" fill="#a85f2b"/>
+  <path d="M300 180l70 70m40-110l70 70m-180 40l70 70" stroke="#f7e7c6" stroke-width="24" stroke-linecap="round"/>
+  <text x="400" y="460" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#5c351b">Demo · Backstube am Urban</text>
+</svg>

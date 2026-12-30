@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title id="title">Demo-Bild der Metzgerei Höfl</title>
+  <rect width="800" height="500" fill="#e8c5bd"/>
+  <circle cx="400" cy="235" r="150" fill="#9e4f4f"/>
+  <path d="M300 235h200M400 135v200" stroke="#f7e8e4" stroke-width="24" stroke-linecap="round"/>
+  <text x="400" y="460" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#602f2f">Demo · Metzgerei Höfl</text>
+</svg>
