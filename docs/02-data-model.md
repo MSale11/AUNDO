@@ -13,6 +13,7 @@ Das verbindliche Schema befindet sich in `prisma/schema.prisma`.
 | `Tourday` | Konkreter Tourtag mit Cutoff und zugesagtem Lieferfenster |
 | `Order` | Bestellung mit Zahlungsstatus und unveränderlicher Lieferadresse |
 | `OrderItem` | Einzelposition mit Händler-, Produkt-, Preis- und Mengensnapshot |
+| `OrderConfirmationEmail` | Unique E-Mail-Outbox je Bestellung mit Claim-Status und Versuchszähler |
 | `MerchantBilling` | Monatsabrechnung je Händler mit Provisionssnapshot |
 | `Config` | Schlüsselbasierte JSON-Konfiguration für spätere Admin-Pflege |
 | `NewsletterSubscriber` | Double-Opt-in-Status und gehashte Bestätigungstoken |

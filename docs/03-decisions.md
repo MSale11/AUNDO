@@ -41,3 +41,15 @@ Phase 2 verwendet einen idempotenten Seed mit klar gekennzeichneten Demo-Händle
 ## ADR-010: Reine Warenkorb- und Cutoff-Logik
 
 Gebühren und Lieferfenster werden in separaten reinen Modulen berechnet. Der Warenkorb liegt bis zur Checkout-Phase nur validiert im `localStorage` des Browsers; es wird noch keine Bestellung erzeugt. Die Cutoff-Berechnung nutzt `Europe/Berlin` über `Intl` und wird an Winterzeit, Sommerzeit und beiden Zeitumstellungen getestet. Der exakte Cutoff-Zeitpunkt ist einschließlich, jeder spätere Zeitpunkt gehört zur nächsten Tour.
+
+## ADR-011: Aktuelles Mollie-SDK und begrenzte Zahlarten
+
+Phase 3 verwendet `mollie-api-typescript` statt des als veraltet markierten Legacy-Clients. Freigegeben sind Kreditkarte und Klarna. SEPA-Lastschrift wird wegen des zusätzlichen Mandats- und Erstautorisierungsflows nicht stillschweigend als einfache Einmalzahlung implementiert, sondern bleibt separat zu entscheiden.
+
+## ADR-012: Serverseitige Bestell- und Zahlungsintegrität
+
+Der Server berechnet alle Preise neu und vergibt einen UUID-Checkout-Schlüssel mit Fingerprint. Webhooks rufen die Zahlung beim Provider ab und prüfen Bestellzuordnung, Betrag und Währung. Der E-Mail-Versand verwendet einen unique Outbox-Eintrag je Bestellung und ein Claim-Update gegen parallele Duplikate. Mocks sind nur für Entwicklung und CI vorgesehen und benötigen in Produktion eine zusätzliche ausdrückliche Freigabe.
+
+## ADR-013: Klarna-Autorisierung ist nicht Capture
+
+Ein Klarna-Status `authorized` wird als `ACCEPTED` gespeichert und bestätigt die Bestellung, löst aber noch keine Capturierung des Geldbetrags aus. Vor Live-Gang ist ein Capture-Prozess bei Auslieferung inklusive Fehlerfällen Pflicht. Die externe Mollie- und SMTP-Abnahme bleibt von Zugangsdaten und einer öffentlich erreichbaren HTTPS-Umgebung abhängig.

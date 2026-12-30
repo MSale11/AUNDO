@@ -10,6 +10,10 @@ permissions:
 env:
   DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sales_fce?schema=public
   NEXT_TELEMETRY_DISABLED: "1"
+  APP_URL: http://127.0.0.1:3000
+  PAYMENT_PROVIDER: mock
+  MAIL_TRANSPORT: mock
+  ALLOW_MOCK_SERVICES: "true"
 
 jobs:
   verify:
@@ -48,3 +52,9 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
