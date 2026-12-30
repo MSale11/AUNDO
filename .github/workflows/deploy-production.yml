@@ -1,0 +1,73 @@
+name: Deploy production
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Full commit SHA with a successful CI run
+        required: true
+        type: string
+      confirm_production:
+        description: Confirm the manual production deployment
+        required: true
+        type: boolean
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: sales-fce-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      RELEASE_SHA: ${{ inputs.release_sha }}
+      CONFIRM_DEPLOY: ${{ inputs.confirm_production && 'production' || '' }}
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+      SSH_KEY_PATH: /tmp/sales-fce-deploy-key
+      KNOWN_HOSTS_PATH: /tmp/sales-fce-known-hosts
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_sha }}
+      - name: Verify confirmation and successful CI
+        run: |
+          test "$CONFIRM_DEPLOY" = production
+          [[ "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$RELEASE_SHA^{commit}"
+          successful_runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$RELEASE_SHA&per_page=100" --jq '[.workflow_runs[] | select(.name == "CI" and .event == "push" and .conclusion == "success" and .head_sha == env.RELEASE_SHA)] | length')"
+          if (( successful_runs < 1 )); then
+            printf 'The requested commit has no successful push CI run.\n' >&2
+            exit 1
+          fi
+      - name: Check deployment configuration
+        run: |
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY DEPLOY_HOST_KEY; do
+            if [[ -z "${!name}" ]]; then
+              printf 'Missing deployment configuration: %s\n' "$name" >&2
+              exit 1
+            fi
+          done
+      - name: Configure authenticated SSH
+        run: |
+          install -m 700 -d "$(dirname "$SSH_KEY_PATH")"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$SSH_KEY_PATH"
+          chmod 600 "$SSH_KEY_PATH"
+          printf '%s\n' "$DEPLOY_HOST_KEY" > "$KNOWN_HOSTS_PATH"
+          chmod 644 "$KNOWN_HOSTS_PATH"
+      - name: Deploy the verified commit to production
+        run: ./scripts/deploy-remote.sh production "$RELEASE_SHA"
+      - name: Remove temporary SSH material
+        if: always()
+        run: rm -f "$SSH_KEY_PATH" "$KNOWN_HOSTS_PATH"

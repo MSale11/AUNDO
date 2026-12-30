@@ -7,6 +7,7 @@
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
     "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:seed": "node prisma/seed.mjs",
     "prebuild": "npm run prisma:generate",
     "build": "next build",
     "pretypecheck": "npm run prisma:generate && next typegen",
@@ -20,8 +21,12 @@
     "node": ">=22.12 <23"
   },
   "dependencies": {
+    "@better-auth/core": "1.7.32",
     "@prisma/client": "6.12.0",
+    "better-auth": "1.7.32",
+    "mollie-api-typescript": "1.13.12",
     "next": "15.5.31",
+    "nodemailer": "11.4.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -29,6 +34,7 @@
     "@eslint/eslintrc": "3.3.7",
     "@playwright/test": "1.66.1",
     "@types/node": "22.20.8",
+    "@types/nodemailer": "8.0.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "autoprefixer": "10.7.1",

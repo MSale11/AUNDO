@@ -36,6 +36,13 @@ enum NewsletterStatus {
   UNSUBSCRIBED
 }
 
+enum ConfirmationEmailStatus {
+  PENDING
+  SENDING
+  SENT
+  FAILED
+}
+
 model Merchant {
   id                  String    @id @default(cuid())
   slug                String    @unique
@@ -151,16 +158,20 @@ model Order {
   city         String
   country      String  @default("DE")
 
-  paymentProvider  String?
-  paymentMethod    String?
-  paymentReference String?   @unique
-  paidAt           DateTime?
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  paymentProvider     String?
+  paymentMethod       String?
+  paymentReference    String?   @unique
+  paymentCheckoutUrl  String?   @db.Text
+  checkoutKey         String?   @unique
+  checkoutFingerprint String?
+  paidAt              DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 
-  customer Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
-  tourday  Tourday     @relation(fields: [tourdayId], references: [id], onDelete: Restrict)
-  items    OrderItem[]
+  customer          Customer                @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  tourday           Tourday                 @relation(fields: [tourdayId], references: [id], onDelete: Restrict)
+  items             OrderItem[]
+  confirmationEmail OrderConfirmationEmail?
 
   @@index([customerId])
   @@index([tourdayId, status])
@@ -183,6 +194,21 @@ model OrderItem {
 
   @@index([orderId])
   @@index([merchantId, orderId])
+}
+
+model OrderConfirmationEmail {
+  id            String                  @id @default(cuid())
+  orderId       String                  @unique
+  status        ConfirmationEmailStatus @default(PENDING)
+  attempts      Int                     @default(0)
+  lastErrorCode String?
+  sentAt        DateTime?
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, updatedAt])
 }
 
 model MerchantBilling {
@@ -223,4 +249,70 @@ model NewsletterSubscriber {
   unsubscribedAt DateTime?
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  role          String   @default("customer")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?   @db.Text
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
