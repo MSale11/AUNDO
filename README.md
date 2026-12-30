@@ -6,7 +6,7 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Phase 6 ergänzt das reproduzierbare Deployment-Paket mit Produktions-Images, getrennten Staging-/Production-Services, Caddy, CI/CD, Backup/Restore und Uptime Kuma. Die echte Hetzner-Inbetriebnahme, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
+Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Phase 6 ergänzt das reproduzierbare Deployment-Paket mit Produktions-Images, getrennten Staging-/Production-Services, Caddy, CI/CD, Backup/Restore und Uptime Kuma. Phase 7 enthält Testwochen- und Launch-Checklisten sowie zusätzliche Regressionstests für Multi-Händler-Kauf, Grenzwerte, Idempotenz und Mobile. Die echte Hetzner-Inbetriebnahme, manuelle Testwoche, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und finale Launch-Freigabe sind noch offen; der aktuelle Launch-Status ist NO-GO.
 
 ## Stack
 
@@ -86,4 +86,6 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Admin, Kommissionierung und Abrechnung](docs/07-admin.md)
 - [Recht, Datenschutz und Security](docs/08-recht-datenschutz.md)
 - [Betrieb, Deployment, Backup und Monitoring](docs/09-betrieb.md)
+- [Testwoche und Smoke-Test-Protokoll](docs/10-testwoche.md)
+- [Launch-Checkliste und Go/No-Go](docs/11-launch.md)
 - [Backlog](docs/backlog.md)

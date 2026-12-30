@@ -12,6 +12,9 @@ Neue Ideen werden hier gesammelt und erst nach ausdrücklicher Freigabe implemen
 
 ## Vor Live-Gang erforderlich
 
+Die verbindliche Reihenfolge und der aktuelle NO-GO-Status stehen in [Launch-Checkliste und Go/No-Go](11-launch.md); manuelle Nachweise werden in [Testwoche und Smoke-Test-Protokoll](10-testwoche.md) gesammelt.
+
+- LMHV-/Kühlketten-Absprache mit dem Landratsamt einschließlich protokolliertem Übergabeprozess.
 - Klarna-Capture bei Auslieferung einschließlich Fehler- und Teilerstattungsprozessen.
 - Echte Mollie-Testmode-Abnahme mit Test-API-Key, aktivierten Zahlarten und öffentlich erreichbarem HTTPS-Webhook.
 - Echter SMTP-Versand über mailbox.org einschließlich Wiederholungstest.

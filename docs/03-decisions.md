@@ -93,3 +93,7 @@ Phase 6 betreibt Production und Staging mit je genau einer Next.js-Instanz, eige
 ## ADR-023: Bestätigte Deployments und nachvollziehbare Restores
 
 Staging deployt erst nach erfolgreichem Gesamt-CI auf `main`; Production erfordert manuellen Workflow, erfolgreichen CI-Nachweis und zwei Bestätigungen im Skript. Releases werden als unveränderliche Git-Archive mit gemeinsamem, außerhalb liegendem Env-Verzeichnis installiert. Vor einem Production-Update mit vorhandener Datenbank erstellt das Skript ein Backup. Fach-Backups enthalten PostgreSQL-Custom-Dumps, Uploads und SHA-256-Summen; Restores verlangen ausdrückliche destruktive Bestätigung und lassen die App zur Kontrolle gestoppt. Demo-Daten werden bei Deployments nicht geseedet.
+
+## ADR-024: Testnachweise erzeugen kein automatisches Launch-Go
+
+Phase 7 trennt automatisierte Regressionstests von manueller Provider-, Rechts-, Behörden- und Produktionsabnahme. Die Testwoche dokumentiert Schritte, erwartete Ergebnisse, Evidence und Findings; die Launch-Checkliste führt die Pflichtgates in Reihenfolge. Solange externe Nachweise oder hohe Findings offen sind, gilt NO-GO. SEPA und Klarna-Capture werden nicht durch Testdokumentation als implementiert dargestellt und erfordern eigene Freigaben.

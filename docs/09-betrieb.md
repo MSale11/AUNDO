@@ -181,4 +181,4 @@ Danach lokal `http://127.0.0.1:3001` öffnen, sofort ein eigenes starkes Admin-P
 - Vor jedem Production-Deployment Backup und Restore-Weg kontrollieren; Datenbankmigrationen können einen reinen Code-Rollback unwirksam machen.
 - Caddy-Zertifikate und Uptime-Kuma-Konfiguration liegen in eigenen Volumes. Ein Verlust des Servers erfordert Neuaufsetzen, DNS/TLS-Prüfung und Restore der Fachdaten.
 - Echte DNS-/TLS-Abnahme, Mollie-Testmode, mailbox.org-Versand, Monitoring-Benachrichtigung und ein Restore auf dem Zielsystem bleiben externe Abnahmegänge.
-- Rechtstextprüfung, Klarna-Capture, LMHV-/Kühlketten-Absprache, externe Backup-Kopie und die Launch-Testwoche bleiben für die späteren Freigaben offen.
+- Rechtstextprüfung, Klarna-Capture, LMHV-/Kühlketten-Absprache und externe Backup-Kopie bleiben für die späteren Freigaben offen. Die manuelle Abnahme wird in `docs/10-testwoche.md` protokolliert; verbindliche Launch-Gates stehen in `docs/11-launch.md`.

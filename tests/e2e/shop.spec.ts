@@ -111,3 +111,30 @@ test("shows the delivery window even with an empty cart", async ({ page }) => {
   await expect(page.getByText(/Deine Lieferung:/)).toBeVisible();
   await expect(page.getByText(/Bestellschluss:/)).toBeVisible();
 });
+
+test("keeps central shop pages within a mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/produkte?haendler=backstube-am-urban");
+  const addButton = page.getByRole("button", {
+    name: "Bauernbrot in den Warenkorb",
+    exact: true,
+  });
+  for (let index = 0; index < 7; index += 1) await addButton.click();
+
+  for (const path of ["/", "/produkte", "/warenkorb", "/kasse", "/datenschutz"]) {
+    await page.goto(path);
+    const dimensions = await page.evaluate(() => ({
+      content: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+    }));
+    expect(dimensions.content, `Horizontal overflow on ${path}`).toBeLessThanOrEqual(
+      dimensions.viewport,
+    );
+
+    if (path === "/kasse") {
+      await expect(
+        page.getByRole("button", { name: "Zahlungspflichtig bestellen", exact: true }),
+      ).toBeVisible();
+    }
+  }
+});
