@@ -73,3 +73,15 @@ Kommissionierlisten berücksichtigen `PAID` und `ACCEPTED`. Die monatliche Händ
 ## ADR-018: Deterministische Warenkorbleerung nach Zahlung
 
 Die bestätigte Retourseite enthält ein statisches Inline-Script, das `sales-fce-cart-v1` bereits während des HTML-Parsings entfernt. Ein Layout-Effekt synchronisiert zusätzlich React-State und localStorage für clientseitige Navigationen. Das zuvor verwendete `next/script` mit `beforeInteractive` erzeugte nur einen Loader-Eintrag und verhinderte den Race bei schneller Weiternavigation nicht zuverlässig. Die CSP-Härtung in Phase 5 muss das statische Script über Nonce oder Hash berücksichtigen.
+
+## ADR-019: Request-Nonce für die produktive CSP
+
+Phase 5 erzeugt pro Request eine kryptografische Nonce in der Middleware und rendert das Root-Layout dynamisch. Next.js-Scripts und das Inline-Script zur Warenkorbleerung erhalten dieselbe Nonce. Die produktive Script-CSP verwendet `'strict-dynamic'` ohne `'unsafe-inline'`; Entwicklungs-Ausnahmen sind ausdrücklich auf die Entwicklungsumgebung begrenzt. Die historischen Anforderungen aus ADR-018 bleiben bestehen und werden durch diese Umsetzung erfüllt.
+
+## ADR-020: Newsletter nur mit gehashtem Single-Use-Token
+
+Die Newsletter-Anmeldung verwendet Double-Opt-in mit 32 Zufallsbytes, ausschließlich gespeichertem SHA-256-Hash und 24 Stunden Gültigkeit. Die Bestätigung erfolgt durch ein bedingtes atomares Update und invalidiert den Token durch Nullsetzen von Hash und Ablaufzeitpunkt. Die API-Antwort bleibt generisch, um registrierte Adressen nicht offenzulegen. Die Test-Outbox ist auf lokale Entwicklung und CI begrenzt und enthält ebenso schützenswerte Roh-Token wie eine echte E-Mail.
+
+## ADR-021: Prozesslokale Rate-Limits mit explizitem Proxy-Vertrauen
+
+Login, Checkout und Newsletter erhalten feste Limits pro Minute; Überschreitungen liefern 429 mit `Retry-After`. Better Auth nutzt seinen atomaren In-Memory-Limiter, Checkout und Newsletter einen eigenen Fixed-Window-Limiter vor JSON- und Fachverarbeitung. Alle verwenden dieselbe Client-IP-Auswertung mit `TRUSTED_PROXIES`, Right-to-left-Prüfung und IPv6-/64-Normalisierung. Die Zähler gelten nur pro Prozess; der MVP bleibt bei einer Anwendungsinstanz und führt kein Redis ein. Produktion darf die App ausschließlich über den konfigurierten Reverse Proxy erreichbar machen.

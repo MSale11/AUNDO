@@ -55,7 +55,7 @@ Der Export speichert beziehungsweise aktualisiert einen `MerchantBilling`-Entwur
 - Nachträgliche Erstattungen und Korrekturen bereits exportierter Monate benötigen ein separates Fachkonzept.
 - Steuerlich prüffähige Belegdaten und VAT-Angaben bleiben vor Live-Gang zu klären.
 - Der Klarna-Capture bei Auslieferung ist weiterhin Pflicht.
-- Das statische Inline-Script zur Warenkorbleerung muss bei der CSP-Härtung in Phase 5 über Nonce oder Hash freigegeben werden.
+- Login-Rate-Limit und Proxy-Vertrauen sind zusammen mit den übrigen Security-Maßnahmen in [Recht, Datenschutz und Security](08-recht-datenschutz.md) dokumentiert.
 
 ## Verifikation
 

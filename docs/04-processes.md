@@ -30,7 +30,7 @@ npm test
 
 Gegen eine verfügbare lokale PostgreSQL-Datenbank wird zusätzlich `npm run prisma:migrate:deploy` ausgeführt.
 
-Geschäftslogik erhält Unit-Tests. Shop, Warenkorb, Kaufprozess und Admin haben Playwright-E2E-Tests. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Migration, Schema-Diff und Demo-Seed gegen ephemeres PostgreSQL sowie Lint, Typecheck, Build, Unit- und E2E-Tests mit Payment- und Mail-Mocks aus. E2E-Tests verwenden einen Worker, weil sie sich eine Datenbank teilen; Admin-Tests stellen die Konfiguration nach jedem Test wieder her. Echte Mollie- und SMTP-Abnahme ist ein separater manueller Schritt nach `docs/06-checkout-payments.md`.
+Geschäftslogik erhält Unit-Tests. Shop, Warenkorb, Kaufprozess, Admin, Consent, Newsletter und Security haben Playwright-E2E-Tests. CI führt bei jedem Push und Pull Request Dependency-Audit, Prisma-Validierung, Migration, Schema-Diff und Demo-Seed gegen ephemeres PostgreSQL sowie Lint, Typecheck, Build, Unit- und E2E-Tests mit Payment- und Mail-Mocks aus. Die Mail-Mock-Outbox liegt in CI unter `/tmp/sales-fce-mock-mail.jsonl` und wird für den Newsletter-Bestätigungslink gelesen. E2E-Tests verwenden einen Worker, weil sie sich eine Datenbank teilen; Admin-Tests stellen die Konfiguration nach jedem Test wieder her. Rate-Limit-Tests verwenden eigene Dokumentations-IPs, damit sie keine normalen Abläufe blockieren. Echte Mollie- und SMTP-Abnahme ist ein separater manueller Schritt nach `docs/06-checkout-payments.md`; Rechtstext- und Security-Abnahme stehen in `docs/08-recht-datenschutz.md`.
 
 ## Secrets
 

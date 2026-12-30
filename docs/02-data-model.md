@@ -49,7 +49,7 @@ Alle Geldbeträge werden als ganzzahlige Cent-Werte gespeichert. Provisionssätz
 
 ### Newsletter
 
-Nur der Hash des Double-Opt-in-Tokens wird gespeichert. Roh-Token erscheinen ausschließlich im Bestätigungslink.
+`NewsletterSubscriber.email` ist eindeutig und normalisiert gespeichert. Der Status `PENDING`, `CONFIRMED` oder `UNSUBSCRIBED` wird zusammen mit `confirmedAt`, `unsubscribedAt` und den Zeitstempeln geführt. Nur der SHA-256-Hash des Double-Opt-in-Tokens wird in `tokenHash` gespeichert; Roh-Token erscheinen ausschließlich im Bestätigungslink. `tokenExpiresAt` begrenzt den Link auf 24 Stunden. Bei erfolgreicher Bestätigung werden Hash und Ablaufzeitpunkt atomar auf `null` gesetzt, wodurch derselbe Link nicht erneut verwendet werden kann. Die bestehenden Felder waren bereits im Schema vorhanden; Phase 5 benötigte keine weitere Migration. Ablauf, Einmalverwendung und Versand sind in [Recht, Datenschutz und Security](08-recht-datenschutz.md) dokumentiert.
 
 ### Authentifizierung
 

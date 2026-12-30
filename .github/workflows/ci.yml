@@ -13,6 +13,7 @@ env:
   APP_URL: http://127.0.0.1:3000
   PAYMENT_PROVIDER: mock
   MAIL_TRANSPORT: mock
+  MOCK_MAIL_OUTBOX_PATH: /tmp/sales-fce-mock-mail.jsonl
   ALLOW_MOCK_SERVICES: "true"
   BETTER_AUTH_SECRET: ci-only-better-auth-secret-with-32-characters
   ADMIN_EMAIL: ci-admin@example.invalid

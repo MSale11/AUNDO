@@ -5,8 +5,13 @@ import {
   PrismaClient,
 } from "@prisma/client";
 import { expect, test, type Page } from "@playwright/test";
+import { allowNecessaryConsent } from "./helpers";
 
 const prisma = new PrismaClient();
+
+test.beforeEach(async ({ page }) => {
+  await allowNecessaryConsent(page);
+});
 
 test.afterAll(async () => {
   await prisma.$disconnect();
@@ -69,14 +74,28 @@ test("completes a card purchase and ignores a duplicate webhook", async ({
 }) => {
   await addBauernbrot(page);
   await fillCheckout(page);
+  const returnResponsePromise = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === "/checkout/return" &&
+      response.request().method() === "GET",
+  );
   await page
     .getByRole("button", { name: "Zahlung erfolgreich", exact: true })
     .click();
+  const returnResponse = await returnResponsePromise;
 
   await expect(page).toHaveURL(/\/checkout\/return\?orderNumber=/);
   await expect(
     page.getByRole("heading", { name: "Zahlung erfolgreich", exact: true }),
   ).toBeVisible();
+
+  const cleanupNonce = await page
+    .locator("script#clear-cart-after-payment")
+    .evaluate((script: HTMLScriptElement) => script.nonce);
+  if (!cleanupNonce) throw new Error("Cart cleanup nonce is missing.");
+  expect(returnResponse.headers()["content-security-policy"]).toContain(
+    `'nonce-${cleanupNonce}'`,
+  );
 
   const orderNumber = currentOrderNumber(page);
   const order = await prisma.order.findUniqueOrThrow({

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { OrderStatus, ConfirmationEmailStatus } from "@prisma/client";
 import { formatMoney } from "@/commerce/money";
@@ -74,6 +75,7 @@ export default async function CheckoutReturnPage({
   const content = statusContent[order.status];
   const confirmed =
     order.status === OrderStatus.PAID || order.status === OrderStatus.ACCEPTED;
+  const nonce = (await headers()).get("x-nonce");
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -81,6 +83,7 @@ export default async function CheckoutReturnPage({
         <>
           <script
             id="clear-cart-after-payment"
+            nonce={nonce ?? undefined}
             dangerouslySetInnerHTML={{
               __html: `window.localStorage.removeItem("sales-fce-cart-v1");`,
             }}

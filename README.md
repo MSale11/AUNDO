@@ -6,7 +6,7 @@ Dieses Repository enthält die Eigenentwicklung von **Sale’s FCE – Future Ci
 
 ## Aktueller Stand
 
-Phase 1 bis Phase 4 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox sowie ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung. Recht und Datenschutz, Deployment, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
+Phase 1 bis Phase 5 sind umgesetzt: Projektgrundlage, Datenmodell und Migrationen, Demo-Katalog, responsive Shop-Seiten, Warenkorb, Checkout mit serverseitiger Preisprüfung, Karte und Klarna über austauschbare Provider, idempotente Webhooks, E-Mail-Outbox, ein geschütztes Admin-Backend mit Katalogpflege, Laufzeitkonfiguration, Kommissionierlisten und Händlerabrechnung sowie Rechtstext-Vorlagen, blockierende Consent-Auswahl, Newsletter-Double-Opt-in, Nonce-CSP, Security Header und Rate-Limits. Deployment, anwaltliche Rechtstextprüfung, echte Mollie-/SMTP-Abnahme und Launch-Testwoche sind noch offen.
 
 ## Stack
 
@@ -82,4 +82,5 @@ Die Werte können über die in `.env.example` dokumentierten Umgebungsvariablen 
 - [Shop-Front und Warenkorb](docs/05-shop-front.md)
 - [Checkout, Zahlungen und Bestellbestätigung](docs/06-checkout-payments.md)
 - [Admin, Kommissionierung und Abrechnung](docs/07-admin.md)
+- [Recht, Datenschutz und Security](docs/08-recht-datenschutz.md)
 - [Backlog](docs/backlog.md)
